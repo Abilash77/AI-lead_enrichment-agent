@@ -30,6 +30,7 @@ class Leadership(Record):
 class Findings(Record):
     company_name: str | None = Field(min_length=1)
     company_overview: str | None = Field(min_length=1)
+    ideal_customer_profile: str | None = Field(default=None, min_length=1)
     target_audience: list[str]
     contact_emails: list[EmailStr]
     leadership_team: list[Leadership]
@@ -57,7 +58,7 @@ class Usage(Record):
 
 
 class FindingCitation(Record):
-    field: Literal["company_name", "company_overview", "target_audience", "contact_emails",
+    field: Literal["company_name", "company_overview", "ideal_customer_profile", "target_audience", "contact_emails",
                    "leadership_team", "linkedin_url"]
     value: str
     source_url: HttpUrl

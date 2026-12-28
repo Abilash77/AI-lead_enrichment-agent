@@ -1,5 +1,9 @@
 import asyncio
 import socket
+import csv
+import io
+from threading import Event
+from time import monotonic, sleep
 
 import httpx
 import pytest
@@ -12,11 +16,24 @@ from app.main import process_evidence
 
 @pytest.fixture
 def client(monkeypatch):
-    for key in ("LLM_PROVIDER", "GROQ_API_KEY", "ENRICHMENT_ACCESS_TOKEN",
-                "REQUIRE_ENRICHMENT_TOKEN", "ENRICHMENT_DOMAINS", "APP_ALLOWED_HOSTS"):
+    for key in ("LLM_PROVIDER", "GROQ_API_KEY", "OPENAI_API_KEY", "ENRICHMENT_ACCESS_TOKEN",
+                "REQUIRE_ENRICHMENT_TOKEN", "ENRICHMENT_DOMAINS", "APP_ALLOWED_HOSTS",
+                "FRONTEND_ORIGINS", "ENRICHMENT_JOB_DB", "ENRICHMENT_DAILY_JOBS"):
         monkeypatch.delenv(key, raising=False)
     with TestClient(web.create_app()) as instance:
         yield instance
+
+
+def wait_for_job(client, path, status, headers=None):
+    deadline = monotonic() + 5
+    while monotonic() < deadline:
+        response = client.get(path, headers=headers)
+        assert response.status_code == 200
+        job = response.json()
+        if job["status"] == status:
+            return job
+        sleep(0.01)
+    pytest.fail(f"Expected job status {status}, got {job}")
 
 
 def test_health_and_homepage(client):
@@ -56,7 +73,7 @@ def test_access_token_and_per_domain_pipeline_errors(client, monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "test-placeholder")
     monkeypatch.setenv("ENRICHMENT_ACCESS_TOKEN", "demo-placeholder")
 
-    async def fake_run(settings, *, transport, offline_browser):
+    async def fake_run(settings, *, transport, offline_browser, progress):
         assert settings.domains == ("postman.com", "vapi.ai")
         assert isinstance(transport, web.PublicNetwork)
         assert offline_browser is True
@@ -71,13 +88,22 @@ def test_access_token_and_per_domain_pipeline_errors(client, monkeypatch):
         assert protected.post("/api/enrich", json=payload).status_code == 401
         response = protected.post("/api/enrich", json=payload,
                                   headers={"Authorization": "Bearer demo-placeholder"})
-        assert response.status_code == 200
-        assert [row["extraction_status"] for row in response.json()["results"]] == ["failed", "failed"]
-        assert protected.get("/api/results").json()["source"] == "live"
+        assert response.status_code == 202
+        path = response.headers["Location"]
+        assert protected.get(path).status_code == 401
+        headers = {"Authorization": "Bearer demo-placeholder"}
+        wait_for_job(protected, path, "completed", headers)
+        result = protected.get(path + "/results", headers=headers)
+        assert [row["extraction_status"] for row in result.json()["results"]] == ["failed", "failed"]
+        assert protected.get("/api/results", headers=headers).json()["source"] == "live"
+        assert protected.get("/api/results").json()["source"] == "submission"
 
 
-@pytest.mark.parametrize("exception, status", [(RuntimeError("secret"), 502), (TimeoutError(), 504)])
-def test_api_error_response_sanitizes_details(client, monkeypatch, exception, status):
+@pytest.mark.parametrize("exception, message", [
+    (RuntimeError("secret"), "Enrichment could not complete"),
+    (TimeoutError(), "Enrichment reached the 90-second limit. Try fewer domains."),
+])
+def test_api_error_response_sanitizes_details(client, monkeypatch, exception, message):
     monkeypatch.setenv("GROQ_API_KEY", "test-placeholder")
 
     async def fail(*args, **kwargs):
@@ -86,8 +112,12 @@ def test_api_error_response_sanitizes_details(client, monkeypatch, exception, st
     monkeypatch.setattr(web, "run", fail)
     with TestClient(web.create_app()) as active:
         result = active.post("/api/enrich", json={"domains": ["postman.com"]})
-        assert result.status_code == status
-        assert "secret" not in result.text
+        assert result.status_code == 202
+        path = result.headers["Location"]
+        job = wait_for_job(active, path, "failed")
+        assert job["error"] == message
+        assert "secret" not in str(job)
+        assert active.get(path + "/results").status_code == 409
         assert active.get("/api/results").json()["source"] == "submission"
 
 
@@ -110,8 +140,10 @@ def test_llm_failure_and_website_failure_are_returned_per_domain(client, monkeyp
     monkeypatch.setattr(main, "crawl", fake_crawl)
     with TestClient(web.create_app()) as active:
         response = active.post("/api/enrich", json={"domains": ["postman.com", "vapi.ai"]})
-        assert response.status_code == 200
-        one, two = response.json()["results"]
+        assert response.status_code == 202
+        path = response.headers["Location"]
+        wait_for_job(active, path, "completed")
+        one, two = active.get(path + "/results").json()["results"]
         assert "Provider returned HTTP 503" in one["errors"]
         assert "HTTP 403" in two["errors"]
 
@@ -145,3 +177,64 @@ def test_transport_pins_public_dns_and_rejects_private_resolution(monkeypatch):
         assert len(captured) == 1
 
     asyncio.run(scenario())
+
+
+def test_job_progress_exports_and_restart(client, monkeypatch, tmp_path):
+    from app.main import OUTPUT
+    from app.jobs import csv_export
+
+    monkeypatch.setenv("GROQ_API_KEY", "test-placeholder")
+    monkeypatch.setenv("ENRICHMENT_JOB_DB", str(tmp_path / "jobs.sqlite3"))
+    monkeypatch.setenv("ENRICHMENT_DAILY_JOBS", "1")
+    release = Event()
+    baseline = OUTPUT.validate_json(web.SAMPLE.read_bytes())[0]
+
+    async def fake_run(settings, *, transport, offline_browser, progress):
+        progress("postman.com", "crawling")
+        if not await asyncio.to_thread(release.wait, 5):
+            raise RuntimeError("test job was not released")
+        progress("postman.com", "extracting")
+        return [baseline]
+
+    monkeypatch.setattr(web, "run", fake_run)
+    with TestClient(web.create_app()) as active:
+        payload = {"domains": ["postman.com"]}
+        response = active.post("/api/enrich", json=payload)
+        assert response.status_code == 202
+        path = response.headers["Location"]
+        try:
+            job = wait_for_job(active, path, "running")
+            assert job["domains"] == [{"domain": "postman.com", "stage": "crawling"}]
+            assert active.get(path + "/results").status_code == 409
+            assert active.post("/api/enrich", json=payload).status_code == 429
+        finally:
+            release.set()
+        wait_for_job(active, path, "completed")
+        result = active.get(path + "/results").json()["results"][0]
+        assert result["company_name"] == baseline.company_name
+        assert result["ideal_customer_profile"] is None
+        assert "ideal_customer_profile" in result["missing_information"]
+        json_file = active.get(path + "/export?format=json")
+        assert json_file.json() == [result]
+        assert "attachment" in json_file.headers["content-disposition"]
+        csv_file = active.get(path + "/export?format=csv")
+        rows = list(csv.DictReader(io.StringIO(csv_file.text)))
+        assert rows[0]["domain"] == "postman.com"
+        assert rows[0]["company_name"] == baseline.company_name
+        assert active.get(path + "/export?format=xml").status_code == 422
+        dangerous = baseline.model_copy(update={"company_name": "=SUM(1)"})
+        assert list(csv.DictReader(io.StringIO(csv_export([dangerous]))))[0]["company_name"] == "'=SUM(1)"
+    with TestClient(web.create_app()) as restarted:
+        assert restarted.get(path + "/results").json()["results"][0] == result
+        assert restarted.post("/api/enrich", json=payload).status_code == 429
+
+
+def test_pages_cors_and_job_lookup(client):
+    response = client.options("/api/enrich", headers={
+        "Origin": "https://abilash77.github.io", "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "Authorization,Content-Type",
+    })
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://abilash77.github.io"
+    assert client.get("/api/jobs/f9047bac-843c-4d47-8476-7ad2811e050e").status_code == 404
+    assert client.get("/api/jobs/not-a-job-id").status_code == 422

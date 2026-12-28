@@ -31,6 +31,7 @@ class CitedLeader(NamedQuote):
 class ModelSelection(Record):
     company_name: NamedQuote | None
     overview: list[Quote] = Field(max_length=2)
+    ideal_customer_profile: Quote | None = None
     target_audience: list[Quote] = Field(max_length=10)
     contact_emails: list[CitedEmail] = Field(max_length=30)
     leadership_team: list[CitedLeader] = Field(max_length=15)
@@ -77,6 +78,14 @@ def ground(selection: ModelSelection, pages: list[Evidence]) -> GroundedResult:
             cite("company_name", name, candidate.source_url, candidate.quote)
         else:
             warnings.append("Discarded company name without matching evidence")
+
+    profile_text = None
+    if profile_quote := selection.ideal_customer_profile:
+        if supported(profile_quote):
+            profile_text = " ".join(profile_quote.quote.split())
+            cite("ideal_customer_profile", profile_text, profile_quote.source_url, profile_quote.quote)
+        else:
+            warnings.append("Discarded ICP without a matching quotation")
 
     overview = []
     audiences = []
@@ -126,6 +135,7 @@ def ground(selection: ModelSelection, pages: list[Evidence]) -> GroundedResult:
 
     return GroundedResult(
         findings=Findings(company_name=name, company_overview=" ".join(overview) or None,
+                          ideal_customer_profile=profile_text,
                           target_audience=audiences, contact_emails=list(emails.values()),
                           leadership_team=leaders,
                           sources=list(dict.fromkeys(item.source_url for item in citations))),

@@ -11,6 +11,10 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: REQUIRE_ENRICHMENT_TOKEN
-        value: "true"
-      - key: ENRICHMENT_ACCESS_TOKEN
-        sync: false
+        value: "false"
+      - key: FRONTEND_ORIGINS
+        value: https://abilash77.github.io
+      - key: ENRICHMENT_JOB_DB
+        value: /tmp/lead-enrichment-jobs.sqlite3
+      - key: ENRICHMENT_DAILY_JOBS
+        value: "20"

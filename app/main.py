@@ -3,7 +3,9 @@ import json
 import logging
 import os
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
+from typing import Literal
 
 import httpx
 from playwright.async_api import Browser, Error as PlaywrightError, async_playwright
@@ -20,22 +22,27 @@ from .utils import internal
 
 LOG = logging.getLogger(__name__)
 OUTPUT = TypeAdapter(list[CompanyIntelligence])
+PipelineStage = Literal["crawling", "extracting", "complete", "partial", "failed"]
+Progress = Callable[[str, PipelineStage], None]
 
 
 async def process(domain: str, client: httpx.AsyncClient, browser: Browser | None,
-                  settings: Settings, setup_errors: list[str]) -> CompanyIntelligence:
+                  settings: Settings, setup_errors: list[str],
+                  progress: Progress | None = None) -> CompanyIntelligence:
     LOG.info("domain=%s event=processing", domain)
+    if progress:
+        progress(domain, "crawling")
     try:
         result = await crawl(domain, client, browser, settings)
     except Exception as exc:
         LOG.exception("domain=%s event=crawl_failed", domain)
         result = Crawl(errors=[f"Unexpected crawl error ({type(exc).__name__})"])
-    return await process_evidence(domain, client, settings, result, setup_errors)
+    return await process_evidence(domain, client, settings, result, setup_errors, progress=progress)
 
 
 async def process_evidence(
     domain: str, client: httpx.AsyncClient, settings: Settings, result: Crawl,
-    setup_errors: list[str], *, stop_on_auth: bool = False,
+    setup_errors: list[str], *, stop_on_auth: bool = False, progress: Progress | None = None,
 ) -> CompanyIntelligence:
     tracker = CostTracker(settings.model, settings.input_rate, settings.output_rate)
     findings = Findings(company_name=None, company_overview=None, target_audience=[],
@@ -49,6 +56,8 @@ async def process_evidence(
         errors.append("No usable page fits the LLM context budget")
     citations = []
     if settings.api_key and used_pages:
+        if progress:
+            progress(domain, "extracting")
         try:
             verified = await enrich_grounded(client, settings, used_pages, tracker)
             findings = verified.findings
@@ -126,7 +135,7 @@ async def run_saved(settings: Settings, client: httpx.AsyncClient) -> list[Compa
 
 
 async def run(settings: Settings, *, transport: httpx.AsyncBaseTransport | None = None,
-              offline_browser: bool = False) -> list[CompanyIntelligence]:
+              offline_browser: bool = False, progress: Progress | None = None) -> list[CompanyIntelligence]:
     errors = []
     if not settings.api_key:
         errors.append(f"Missing {settings.provider.upper()}_API_KEY. "
@@ -144,7 +153,13 @@ async def run(settings: Settings, *, transport: httpx.AsyncBaseTransport | None 
 
             async def limited(domain: str) -> CompanyIntelligence:
                 async with gate:
-                    return await process(domain, client, browser, settings, errors)
+                    record = await process(domain, client, browser, settings, errors, progress)
+                    if progress:
+                        status = record.extraction_status
+                        if status == "success" and record.ideal_customer_profile is None:
+                            status = "partial"
+                        progress(domain, "complete" if status == "success" else status)
+                    return record
 
             return await asyncio.gather(*(limited(domain) for domain in settings.domains))
 

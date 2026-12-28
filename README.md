@@ -9,6 +9,9 @@ The agent turns a list of company domains into structured, source-linked researc
 ```mermaid
 flowchart LR
     A[CLI and settings] --> B[Robots-aware HTTP crawler]
+    A --> W[FastAPI background job]
+    W --> B
+    W --> S[SQLite job state]
     B --> C[Playwright Chromium]
     B --> D[HTTP HTML fallback]
     C --> E[BeautifulSoup and Trafilatura]
@@ -33,7 +36,8 @@ flowchart LR
 app/
   __init__.py       Package marker
   main.py           CLI, domain isolation, and atomic export
-  web.py            FastAPI web service
+  web.py            FastAPI web service and job endpoints
+  jobs.py           SQLite job state, results, and exports
   static/           Responsive enrichment dashboard
   public_network.py Public DNS checks and IP-pinned connections
   config.py         CLI and dotenv settings
@@ -109,6 +113,7 @@ This example illustrates an unavailable result using a reserved fictional domain
   "domain": "example.com",
   "company_name": null,
   "company_overview": null,
+  "ideal_customer_profile": null,
   "target_audience": [],
   "contact_emails": [],
   "leadership_team": [],
@@ -173,33 +178,68 @@ Highly dynamic or access-controlled sites can yield sparse evidence. JavaScript 
 
 The submission includes the reviewed `output/output.json`, which contains public website excerpts, company contact addresses, and public leadership details. The ignore rules exclude `.env`, browser binaries in the project virtual environment, private logs, and local rerun files.
 
-## Web dashboard and API
+## Live web dashboard
 
-Run locally from the project directory after installing the dependencies and Chromium above.
+The [GitHub Pages dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/) displays the audited submission results at startup. When built with a public backend URL, it can also start live jobs, poll per-company progress, inspect individual citations, and download JSON and CSV. An unconfigured build reports that live enrichment is unavailable.
+
+Run the backend and frontend together locally after installing dependencies and Chromium. FastAPI serves the dashboard at http://127.0.0.1:8000 and the OpenAPI documentation at http://127.0.0.1:8000/docs.
 
 ```powershell
 & $python -m uvicorn app.web:app --host 127.0.0.1 --port 8000 --env-file .env
 ```
 
-If you want to preview the dashboard without an API key or a .env file, omit --env-file .env. Open http://127.0.0.1:8000 for the dashboard or http://127.0.0.1:8000/docs for the API contract. The dashboard loads the audited submission output while live access is unconfigured.
+Omit `--env-file .env` for a credential-free preview. The example company domains are `postman.com`, `supabase.com`, and `vapi.ai`. Live requests reuse the original crawler and Groq/OpenAI evidence-validation pipeline. They return an ideal customer profile only when a supporting quotation describes a customer fit. The model selects two distinct overview sentences when the site supplies both.
 
-| Endpoint | What it returns |
+| Endpoint | Result |
 | --- | --- |
-| GET / | Interactive dashboard |
-| GET /health | Provider configuration, approved domains, and service availability |
-| POST /api/enrich | Validated company records for a JSON body such as {"domains":["postman.com","vapi.ai"]} |
-| GET /api/results | The latest result in this process, or the reviewed submission on startup. Returns 404 if neither is available. |
+| GET / | Dashboard |
+| GET /health | Provider readiness and the allowed-domain policy |
+| POST /api/enrich | A 202 response with a job ID and polling URL |
+| GET /api/jobs/{job_id} | Job status, errors, and a research stage for each company |
+| GET /api/jobs/{job_id}/results | Completed Pydantic-validated company records |
+| GET /api/jobs/{job_id}/export?format=json | Download the full structured records |
+| GET /api/jobs/{job_id}/export?format=csv | Download one CSV row per company |
+| GET /api/results | Latest available run or the audited submission sample |
 
-The API accepts up to three approved bare hostnames, one active job at a time, and a 4 KiB JSON body. A job has a 90-second time budget and visits up to four candidate pages per domain. A provider or crawl failure can yield an individual failed record. Requests that cannot be processed receive an HTTP error. The service resolves each outbound destination, rejects nonpublic IPv4 addresses and requires an IPv4 DNS record, and pins connections to an approved address while retaining the hostname for TLS. Chromium receives website resources through the checked HTTP client. Live results are shared public-company research and kept in memory until restart. The submission JSON remains on disk and is never overwritten by the API.
+For example, send `{"domains":["postman.com"]}` to the enrichment endpoint with `Content-Type: application/json`. Poll the response's `Location` URL until the job finishes, then retrieve results or an export. A failed company retains its own status, evidence, and crawl errors when another company succeeds. If access is configured, send the separate enrichment access token as an `Authorization: Bearer ...` header on job requests. The UI accepts that token for the current tab without saving it.
 
-## GitHub Pages preview
+Each web job accepts up to three domains and a 4 KiB JSON body. The service runs one job at a time, visits at most four candidate pages per domain, caps a job at 90 seconds, and stores jobs for up to 48 hours. The host's runtime memory and disk are part of the service budget. HTTP connections use public IPv4 DNS records, pin the approved address, and retain the original hostname for TLS. The browser loads network resources through that checked HTTP client. Links and redirects stay in the company domain. The hosted demo defaults to the three approved companies.
 
-The [public GitHub Pages dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/) displays the verified submission results. GitHub Pages serves static files, so it does not run the crawler, Groq, or the FastAPI endpoints. Follow the local web dashboard instructions above to run live enrichment.
+## Deploy the Python backend on Render
 
-Build the static site into a fresh directory before publishing it to the gh-pages branch:
+In the Render dashboard, sign in, create a [Blueprint](https://render.com/docs/infrastructure-as-code), connect `Abilash77/AI-lead_enrichment-agent`, choose `main`, and apply `render.yaml`. The Blueprint creates a Docker Web Service. Its image installs Linux Chromium and starts one Uvicorn worker on Render's `PORT`. Render checks `/health`. [Render Docker deployments](https://render.com/docs/docker)
+
+| Environment variable | Usage |
+| --- | --- |
+| `LLM_PROVIDER` | `groq` by default, or `openai` |
+| `GROQ_API_KEY` | Required secret for Groq. Enter it in the Render dashboard or local `.env`. |
+| `OPENAI_API_KEY` | Required secret only with OpenAI |
+| `FRONTEND_ORIGINS` | CORS origins separated by commas. Defaults to `https://abilash77.github.io`. |
+| `ENRICHMENT_ACCESS_TOKEN` | Optional separate API access secret. Set it to restrict job starts and reads. |
+| `REQUIRE_ENRICHMENT_TOKEN` | Set `true` to require a configured access secret. The demo Blueprint leaves requests open under its job limits. |
+| `ENRICHMENT_DOMAINS` | Comma-separated hostname allowlist. Set `*` to accept public domains outside the demo list. |
+| `ENRICHMENT_JOB_DB` | SQLite path. Defaults to in-memory locally and `/tmp/lead-enrichment-jobs.sqlite3` on Render. |
+| `ENRICHMENT_DAILY_JOBS` | Rolling 24-hour quota, default 20 |
+| `LLM_MODEL` | Optional provider model override |
+| `PLAYWRIGHT_BROWSERS_PATH` | Configured by the Docker image |
+| `LLM_INPUT_USD_PER_MILLION`, `LLM_OUTPUT_USD_PER_MILLION` | Optional provider prices for cost estimates |
+
+Free Render storage can be lost when the instance is replaced. A persistent disk on an eligible plan can keep completed jobs across redeployments with the same single-worker configuration. [Render persistent disks](https://render.com/docs/disks)
+
+**Public backend URL** — pending an authenticated Render deployment. After deployment, open the Render service's `/health` and confirm `llm_configured` and `enrichment_enabled` are true. Run one company from the Render dashboard URL to verify the pipeline before pointing GitHub Pages at it.
+
+## Connect GitHub Pages to the live backend
+
+Build the Pages payload with the verified Render HTTPS origin. The origin is public configuration. Keep provider keys and access tokens out of the build.
 
 ```powershell
-& $python scripts/build_pages.py .pages-build
+& $python scripts/build_pages.py .pages-build --api-base 'https://YOUR-SERVICE.onrender.com'
+git worktree add .pages-worktree gh-pages
+Copy-Item .pages-build/index.html,.pages-build/sample.json,.pages-build/.nojekyll .pages-worktree -Force
+Copy-Item .pages-build/static/* .pages-worktree/static -Force
+git -C .pages-worktree add -- index.html sample.json .nojekyll static
+git -C .pages-worktree commit -m "Connect Pages to the live enrichment backend"
+git -C .pages-worktree push origin gh-pages
 ```
 
-The build includes the dashboard, its CSS and JavaScript, and a copy of the audited output JSON. Publish these generated files from the root of the gh-pages branch in GitHub's Pages settings. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+If the local `gh-pages` branch does not exist, run `git fetch origin gh-pages:refs/heads/gh-pages` first. Build into an empty output directory. Omitting `--api-base` creates a preview that displays the audited sample and disables live requests. GitHub Pages publishes the root of the `gh-pages` branch. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

@@ -60,7 +60,8 @@ def validate(raw: str, pages: list[Evidence]) -> Findings:
         raise RetryableExtraction("Response cited a URL outside the supplied evidence")
     cited_pages = [by_url[source] for source in sources]
     if not sources and (findings.company_name or findings.company_overview or
-                        findings.target_audience or findings.contact_emails or findings.leadership_team):
+                        findings.ideal_customer_profile or findings.target_audience or
+                        findings.contact_emails or findings.leadership_team):
         raise RetryableExtraction("Response omitted evidence citations")
     if any(not item.strip() for item in findings.target_audience):
         raise RetryableExtraction("Response included a blank audience segment")
@@ -81,6 +82,12 @@ def validate(raw: str, pages: list[Evidence]) -> Findings:
             raise RetryableExtraction("Leadership name or role was absent from its cited page")
         if leader.linkedin_url and leader.linkedin_url not in page.linkedin_urls:
             raise RetryableExtraction("LinkedIn URL was absent from its cited page")
+    if findings.ideal_customer_profile and not any(
+        " ".join(findings.ideal_customer_profile.casefold().split()) in
+        " ".join(" ".join([page.title, page.description, *page.headings, page.text]).casefold().split())
+        for page in cited_pages
+    ):
+        raise RetryableExtraction("Response included an ICP absent from the cited evidence")
     return findings
 
 
@@ -90,8 +97,12 @@ Select only evidence about the company whose site is supplied, never customers,
 partners, testimonials, or unrelated people. Every item needs its exact source URL.
 Copy each quote verbatim as one contiguous excerpt, with no ellipsis or paraphrase.
 For the name, use a short excerpt containing the exact company name. For overview,
-select one or two complete sentences that describe what the company offers. For
-target audience, quote short phrases naming the people, teams, or organizations
+select two distinct complete sentences describing what the company offers, one
+sentence per quote. If only one sentence is supported, return that sentence.
+For ideal_customer_profile, quote a passage explicitly describing suitable
+customer types, team needs, industries, business size or use cases. A generic
+audience label alone is insufficient. Use null if a profile is not verified.
+For target audience, quote short phrases naming the people, teams, or organizations
 explicitly addressed. For contact emails, copy the company's public contact
 addresses from the page's emails array. For leadership, quote an excerpt that
 directly associates the person with their role at the company, and copy their

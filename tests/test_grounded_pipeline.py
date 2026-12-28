@@ -132,3 +132,15 @@ def test_invalid_key_stops_a_saved_run_without_changing_export(tmp_path):
         assert path.read_bytes() == original
 
     asyncio.run(scenario())
+
+def test_ideal_customer_profile_requires_matching_evidence():
+    data = response()
+    data["ideal_customer_profile"] = {"quote": "Built for engineering teams.", "source_url": URL}
+    result = ground(ModelSelection.model_validate(data), [evidence()])
+    assert result.findings.ideal_customer_profile == "Built for engineering teams."
+    assert any(c.field == "ideal_customer_profile" and str(c.source_url) == URL
+               for c in result.citations)
+    data["ideal_customer_profile"]["quote"] = "Built for banks."
+    result = ground(ModelSelection.model_validate(data), [evidence()])
+    assert result.findings.ideal_customer_profile is None
+    assert "Discarded ICP without a matching quotation" in result.warnings
