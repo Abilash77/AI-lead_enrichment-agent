@@ -1,5 +1,7 @@
 # Autonomous AI Lead Enrichment Agent
 
+**[Open the live dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/)**
+
 The agent turns a list of company domains into structured, source-linked research. It collects public website evidence about products, audiences, contacts, and company leadership, then uses a configurable LLM to extract findings. Every input domain receives a record, including when a website or provider fails.
 
 ## Architecture
