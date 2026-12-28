@@ -50,7 +50,8 @@ logs/.gitkeep       Log directory marker
 .env.example        Empty credential settings
 .gitignore          Local data, logs, credentials, and environment exclusions
 pytest.ini          Test discovery settings
-requirements.txt    Runtime and test dependencies
+requirements.txt    Runtime dependencies
+requirements-dev.txt Runtime and test dependencies
 Dockerfile          Linux application and browser dependencies
 render.yaml         Render Docker web service Blueprint
 README.md           Setup and usage
@@ -64,7 +65,7 @@ From the project directory:
 ```powershell
 py -3.11 -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
-& $python -m pip install -r requirements.txt
+& $python -m pip install -r requirements-dev.txt
 $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path (Get-Location) '.venv/browsers'
 & $python -m playwright install chromium --only-shell
 Copy-Item .env.example .env
