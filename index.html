@@ -27,7 +27,9 @@
             </label>
             <button id="run" type="submit" disabled>Start AI Enrichment</button>
           </form>
-          <p id="status" role="status" aria-live="polite">Checking live service…</p>
+          <p id="connection" role="status" aria-live="polite">Backend connection has not been verified.</p>
+          <button type="button" id="retry-connection" class="secondary" hidden>Retry connection</button>
+          <p id="status" role="status" aria-live="polite"></p>
         </section>
         <section id="progress-panel" class="panel" hidden aria-labelledby="progress-heading">
           <h2 id="progress-heading">Job progress</h2>
@@ -43,6 +45,10 @@
             <button type="button" class="secondary" data-format="csv">Download CSV</button>
           </div>
         </div>
+        <p id="archive-note" hidden>
+          <span id="review-note" hidden>Reviewed ICP notes and the extra Supabase overview sentence cite saved first-party evidence.</span>
+          <a href="./sample.json" download="assignment-output.json">Download the unchanged assignment JSON</a>.
+        </p>
         <div id="results"></div>
       </section>
     </div>

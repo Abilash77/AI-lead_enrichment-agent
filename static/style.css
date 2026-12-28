@@ -40,9 +40,11 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 #examples { margin-top: 12px; }
 #examples button { font-size: .82rem; min-height: 32px; padding: 3px 7px; }
 #run { width: 100%; margin-top: 12px; }
-#status, #result-source, .domain { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
-#status { margin: 12px 0 0; }
-#status.error, .issues { color: #91262d; }
+#status, #connection, #result-source, #archive-note, .domain { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+#status, #connection { margin: 12px 0 0; }
+#status:empty { display: none; }
+#retry-connection { margin-top: 8px; }
+#status.error, #connection.error, .issues { color: #91262d; }
 #access { margin-top: 12px; }
 progress, meter { width: min(100%, 210px); accent-color: var(--brand); }
 #stages { margin: 6px 0 0; }
