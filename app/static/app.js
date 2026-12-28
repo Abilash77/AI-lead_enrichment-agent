@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const examples = ["postman.com", "supabase.com", "vapi.ai"];
 const isPages = document.documentElement.dataset.deployment === "pages";
-const baseURL = document.querySelector('meta[name="api-base"]').content.replace(/\/$/, "");
+const baseURL = (document.querySelector('meta[name="api-base"]')?.content || "").trim().replace(/\/$/, "");
 const apiURL = (path) => baseURL + path;
 const stageLabels = {
   queued: "Waiting to start", crawling: "Crawling public pages",
@@ -14,7 +14,7 @@ let fields = 0;
 let capacity = 3;
 let working = false;
 let enabled = false;
-let completedJob = null;
+let currentExport = null;
 
 function element(tag, value) {
   const node = document.createElement(tag);
@@ -25,6 +25,12 @@ function element(tag, value) {
 function status(message, error = false) {
   $("status").textContent = message;
   $("status").classList.toggle("error", error);
+}
+
+function connection(message, error = false, retry = false) {
+  $("connection").textContent = message;
+  $("connection").classList.toggle("error", error);
+  $("retry-connection").hidden = !retry;
 }
 
 function updateInputs() {
@@ -238,8 +244,6 @@ $("enrichment").onsubmit = async (event) => {
   const domains = [...$("domains").querySelectorAll("input")].map((input) => input.value.trim());
   const headers = $("token").value ? { Authorization: `Bearer ${$("token").value}` } : {};
   working = true;
-  completedJob = null;
-  $("downloads").hidden = true;
   $("progress-panel").hidden = true;
   updateInputs();
   status("Submitting research request…");
@@ -249,9 +253,7 @@ $("enrichment").onsubmit = async (event) => {
     });
     status("Research is running. Progress appears below.");
     const results = await watch(job, headers);
-    renderResults(results);
-    completedJob = { id: job.job_id, headers };
-    $("downloads").hidden = false;
+    showResults(results, { id: job.job_id, headers });
     const usable = results.results.filter((row) => row.extraction_status !== "failed");
     if (!usable.length) status("The job finished without verified results. Review the company errors.", true);
     else if (results.results.some((row) => row.extraction_status !== "success")) {
@@ -265,44 +267,111 @@ $("enrichment").onsubmit = async (event) => {
   }
 };
 
+function showResults(payload, job = null, reviewed = false) {
+  renderResults(payload);
+  currentExport = job || { records: payload.results };
+  $("downloads").hidden = !payload.results.length;
+  $("archive-note").hidden = !isPages || Boolean(job);
+  $("review-note").hidden = !reviewed;
+}
+
+function archiveCSV(records) {
+  const columns = [
+    "domain", "company_name", "company_overview", "ideal_customer_profile", "target_audience",
+    "contact_emails", "leadership_team", "data_confidence_score", "extraction_status",
+    "sources", "finding_citations", "missing_information", "errors",
+  ];
+  function cell(value) {
+    let text = Array.isArray(value) ? JSON.stringify(value) : String(value ?? "");
+    if (/^[\t\r\n]/.test(text) || /^[=+\-@]/.test(text.trimStart())) text = "'" + text;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
+  return [columns, ...records.map((record) => columns.map((column) => record[column]))]
+    .map((row) => row.map(cell).join(",")).join("\r\n") + "\r\n";
+}
+
+async function download(format) {
+  if (!currentExport) return;
+  const { id, headers, records } = currentExport;
+  let blob;
+  let name;
+  if (id) {
+    const response = await fetch(apiURL(`/api/jobs/${encodeURIComponent(id)}/export?format=${format}`), {
+      headers, signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error("Download failed. The job may have expired.");
+    blob = await response.blob();
+    name = `lead-enrichment-${id}.${format}`;
+  } else {
+    const contents = format === "json" ? JSON.stringify(records, null, 2) : archiveCSV(records);
+    const type = format === "json" ? "application/json" : "text/csv;charset=utf-8";
+    blob = new Blob([contents], { type });
+    name = `lead-enrichment-assignment.${format}`;
+  }
+  const url = URL.createObjectURL(blob);
+  const anchor = element("a");
+  anchor.href = url;
+  anchor.download = name;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 for (const button of $("downloads").querySelectorAll("button")) {
   button.onclick = async () => {
-    if (!completedJob) return;
-    const { id, headers } = completedJob;
-    const format = button.dataset.format;
     try {
-      const response = await fetch(apiURL(`/api/jobs/${encodeURIComponent(id)}/export?format=${format}`), {
-        headers, signal: AbortSignal.timeout(15000),
-      });
-      if (!response.ok) throw new Error("Download failed. The job may have expired.");
-      const url = URL.createObjectURL(await response.blob());
-      const anchor = element("a");
-      anchor.href = url;
-      anchor.download = `lead-enrichment-${id}.${format}`;
-      anchor.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await download(button.dataset.format);
     } catch (error) {
       status(error.message || "The download failed.", true);
     }
   };
 }
 
-async function initialize() {
-  addDomain(examples[0]);
-  showExamples(examples);
-  if (isPages) {
-    try {
-      renderResults({ source: "submission", results: await requestJSON("./sample.json") });
-    } catch {
-      $("result-source").textContent = "Saved submission results could not be loaded.";
+function applyNotes(records, notes) {
+  return records.map((record) => {
+    const additions = notes[record.domain] || [];
+    const overview = additions.find((item) => item.field === "company_overview");
+    const profile = additions.find((item) => item.field === "ideal_customer_profile");
+    return {
+      ...record,
+      company_overview: overview ? [record.company_overview, overview.value].filter(Boolean).join(" ") : record.company_overview,
+      ideal_customer_profile: record.ideal_customer_profile || profile?.value || null,
+      finding_citations: [...(record.finding_citations || []), ...additions],
+    };
+  });
+}
+
+async function loadSubmission() {
+  try {
+    if (isPages) {
+      const notesRequest = requestJSON("./sample-notes.json").catch(() => null);
+      const results = await requestJSON("./sample.json");
+      if (!currentExport) showResults({ source: "submission", results });
+      const notes = await notesRequest;
+      if (notes && !currentExport?.id && !working) {
+        showResults({ source: "submission", results: applyNotes(results, notes) }, null, true);
+      }
+    } else {
+      const payload = await requestJSON(apiURL("/api/results"));
+      if (!currentExport?.id && !working) showResults(payload);
     }
-    if (!baseURL) {
-      status("Live enrichment is unavailable until the Python backend is deployed and connected.");
-      return;
-    }
+  } catch {
+    if (!currentExport) $("result-source").textContent = "Saved assignment results could not be loaded.";
   }
+}
+
+async function connectBackend() {
+  enabled = false;
+  updateInputs();
+  if (isPages && !baseURL) {
+    connection("Backend disconnected. No public API URL is configured for this site. Saved assignment results are available.", true);
+    return;
+  }
+  connection("Checking the backend…");
   try {
     const health = await requestJSON(apiURL("/health"));
+    if (health.status !== "ok" || !Number.isInteger(health.max_domains)) {
+      throw new Error("The backend returned an invalid health response.");
+    }
     capacity = health.max_domains;
     const allowed = health.allowed_domains;
     if (allowed.length && !allowed.includes($("domains").querySelector("input").value)) {
@@ -313,17 +382,18 @@ async function initialize() {
     $("token").required = health.access_token_required;
     enabled = health.enrichment_enabled;
     updateInputs();
-    status(enabled ? "Ready to start research." : "Live enrichment is awaiting backend configuration.");
-  } catch {
-    status("The live backend could not be reached. Check its deployment and try again.", true);
-  }
-  if (!isPages) {
-    try {
-      renderResults(await requestJSON(apiURL("/api/results")));
-    } catch {
-      $("result-source").textContent = "No previous results available. Start a research job to see findings.";
+    if (enabled) {
+      connection("Backend connected. Ready to start research.");
+    } else {
+      connection("Backend reachable, but live enrichment is disabled. Provider or access configuration is missing.", true, true);
     }
+  } catch (error) {
+    connection(`Public backend unavailable. ${error.message || "Try the connection again."}`, true, true);
   }
 }
 
-initialize();
+$("retry-connection").onclick = connectBackend;
+addDomain(examples[0]);
+showExamples(examples);
+connectBackend();
+loadSubmission();

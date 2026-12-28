@@ -180,7 +180,7 @@ The submission includes the reviewed `output/output.json`, which contains public
 
 ## Live web dashboard
 
-The [GitHub Pages dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/) displays the audited submission results at startup. When built with a public backend URL, it can also start live jobs, poll per-company progress, inspect individual citations, and download JSON and CSV. An unconfigured build reports that live enrichment is unavailable.
+The [GitHub Pages dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/) displays the audited submission results at startup. When built with a public backend URL, it can also start live jobs, poll per-company progress, inspect individual citations, and download JSON and CSV. An unconfigured build shows a disconnected status while keeping the three saved company profiles and their JSON and CSV downloads usable. Reviewed ICP notes and the second Supabase overview sentence cite excerpts already present in the archived evidence. The original submission JSON remains available as an unchanged download.
 
 Run the backend and frontend together locally after installing dependencies and Chromium. FastAPI serves the dashboard at http://127.0.0.1:8000 and the OpenAPI documentation at http://127.0.0.1:8000/docs.
 
@@ -242,4 +242,4 @@ git -C .pages-worktree commit -m "Connect Pages to the live enrichment backend"
 git -C .pages-worktree push origin gh-pages
 ```
 
-If the local `gh-pages` branch does not exist, run `git fetch origin gh-pages:refs/heads/gh-pages` first. Build into an empty output directory. Omitting `--api-base` creates a preview that displays the audited sample and disables live requests. GitHub Pages publishes the root of the `gh-pages` branch. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+If the local `gh-pages` branch does not exist, run `git fetch origin gh-pages:refs/heads/gh-pages` first. Build into an empty output directory. Omitting `--api-base` disables live requests while retaining the saved profiles, citations, and downloads. GitHub Pages publishes the root of the `gh-pages` branch. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

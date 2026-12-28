@@ -1,0 +1,32 @@
+{
+  "postman.com": [
+    {
+      "field": "ideal_customer_profile",
+      "value": "Developers, QA, platform, and governance teams that need a shared workspace to design, test, document, monitor, and govern APIs.",
+      "source_url": "https://www.postman.com/product/",
+      "quote": "It gives agents the skills, context, and security to work with your APIs, and gives developers, QA, platform, and governance teams one shared workspace to design, test, document, monitor, and govern them."
+    }
+  ],
+  "supabase.com": [
+    {
+      "field": "company_overview",
+      "value": "Supabase scales as your business grows.",
+      "source_url": "https://supabase.com/solutions/developers",
+      "quote": "Supabase scales as your business grows."
+    },
+    {
+      "field": "ideal_customer_profile",
+      "value": "Application developers who want integrated backend services without stitching together multiple tools.",
+      "source_url": "https://supabase.com/solutions/developers",
+      "quote": "Supabase offers a fully integrated suite of tools including authentication, storage, edge functions, real-time subscriptions, and vector search. Developers don’t have to stitch together multiple services."
+    }
+  ],
+  "vapi.ai": [
+    {
+      "field": "ideal_customer_profile",
+      "value": "Teams that need reliability, scale, and support for voice AI.",
+      "source_url": "https://vapi.ai/sales",
+      "quote": "Voice AI expert Vapi Scale is built for teams that need reliability, scale, and support."
+    }
+  ]
+}
