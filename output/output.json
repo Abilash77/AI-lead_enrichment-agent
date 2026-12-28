@@ -1,0 +1,678 @@
+[
+  {
+    "company_name": "Postman",
+    "company_overview": "Postman is the AI-native platform for API engineering. Give your agents the skills, context, and security to go from development to production faster, with higher accuracy and fewer tokens.",
+    "target_audience": [
+      "developers, QA, platform, and governance teams"
+    ],
+    "contact_emails": [
+      "info@postman.com",
+      "info-jp@postman.com",
+      "help@postman.com"
+    ],
+    "leadership_team": [
+      {
+        "name": "Abhinav Asthana",
+        "role": "CEO and co-founder",
+        "linkedin_url": null,
+        "source_url": "https://www.postman.com/company/about-postman/"
+      }
+    ],
+    "sources": [
+      "https://www.postman.com/product/",
+      "https://www.postman.com/company/about-postman/",
+      "https://www.postman.com/company/contact-sales/"
+    ],
+    "domain": "postman.com",
+    "data_confidence_score": 0.95,
+    "missing_information": [
+      "leadership_linkedin_urls"
+    ],
+    "extraction_status": "partial",
+    "errors": [],
+    "website_evidence": [
+      {
+        "url": "https://www.postman.com/",
+        "title": "API engineering for your agents",
+        "description": "Move from development to production faster, with higher accuracy and fewer tokens. Context, simulation, and verification for every agent.",
+        "headings": [
+          "API engineering for your agents",
+          "Equip your agents with pre-built skills",
+          "api-discovery",
+          "api-testing",
+          "api-mocking",
+          "api-monitoring",
+          "ci-integration",
+          "performance-testing",
+          "Stop guessing what your APIs do",
+          "Secure by design with Passport",
+          "Discover and request",
+          "Validate and proxy",
+          "Attribute every call",
+          "Postman Agent Stack: Accelerate with AI and stay in control",
+          "Fabric",
+          "Astropods",
+          "Fern",
+          "Passport"
+        ],
+        "text": "API engineering\nfor your agents\nMove from development to production faster, with higher accuracy\nand fewer tokens. Context, simulation, and verification for every agent.\nWorks with Claude Code, Cursor, Codex and other coding agents\nEquip your agents with pre-built skills\nDrop the Postman CLI into your coding agent: postman init loads Postman's agent skills so it can run collections, tests, and API workflows without leaving your editor. Run postman skills status to keep skills current.\nMARKETPLACE\nget the Postman plugin\nclaude plugin marketplace add anthropics/claude-plugins-officialclaude plugin install postman@claude-plugins-official\napi-discovery\nFind and reuse the APIs already in your org\napi-testing\nGenerate request collections and assertions that catch regressions\napi-mocking\nSpin up a mock server before the API exists\napi-monitoring\nWatch live endpoints for uptime and drift\nci-integration\nRun collection and governance checks on every commit\nperformance-testing\nSimulate real-world load to surface bottlenecks\nTry these prompts\nStop guessing what your APIs do\nThe Context Graph gives agents a structured, queryable map of your APIs, collections, and relationships, so agent-generated calls and tests are grounded in how your APIs actually work.\nExplore Context Graph\nAI models are only as good as the context they can see. The report shows how the Context Graph closes the gap between file search and full-system visibility.\nAn agent in one checkout finds 129 services. With the Context Graph, it finds 498.\nRead report (PDF)\nSecure by design with Passport\nPassport lets people, services, and agents call APIs without ever holding the secret.\nLearn about Passport\nDiscover and request\nBrowse approved APIs, pick a duration, and request access. An admin approves the scope and can revoke it at any time.\nValidate and proxy\nThe proxy checks the caller and scope, then swaps the reference for the real secret inside your cloud.\nAttribute every call\nPassport logs every request against the caller's identity, giving your team a clear record of API use.",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://www.postman.com/company/about-postman/",
+        "title": "About Postman",
+        "description": "Meet Postman's founders and learn about our platform, our customers, our investors, our locations, and more.",
+        "headings": [
+          "About Postman",
+          "The founders",
+          "Our values",
+          "Create with curiosity",
+          "Earn trust",
+          "Embrace constraints",
+          "Win together",
+          "Own & deliver",
+          "The Postman API Platform",
+          "Customer stories",
+          "500,000 companies use Postman",
+          "The investors",
+          "Our offices",
+          "San Francisco (HQ)",
+          "Bangalore",
+          "Tokyo",
+          "We're hiring"
+        ],
+        "text": "About Postman\nPostman is an API platform for building and using APIs. Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.\nThe founders\nPostman started simply as a side project to solve a specific problem: Abhinav Asthana, Postman's CEO and co-founder, set out to create a tool that would simplify the API testing process. As the tool's usage quickly exploded, Abhinav recruited two of his former colleagues, Ankit Sobti and Abhijit Kane, to help him create Postman, Inc. Postman is now the world's leading API platform, and the three founders still lead the company to this day.\n(Photo caption from left to right, Ankit Sobti, Abhinav Asthana, and Abhijit Kane).\nOur values\nAt Postman, we create with the same curiosity that we see in our users. We value transparency and honest communication. We love to hear about our successes, but we value and appreciate the opportunity to learn and grow from each other's mistakes.\nCreate with curiosity\nWe repeatedly ask, “Why?” and challenge best practices. Asking “Why?” and “Why not?” is how we start each experimental journey, with a willingness to fail until we succeed. At Postman, no star is too far to shoot for.\nEarn trust\nWe seek input first and listen before taking action. We're always open to perspectives because a diversity of thought and discussion improves our chances of discovering the best solutions.\nEmbrace constraints\nWe see constraints as an opportunity to be creative and resourceful with the people and tools we have available to us.\nWin together\nWe count on each other, always offer help, and focus on solutions. We are a hybrid workplace spanning the globe, but Postmanauts are part of a tight, trusting community that appreciates each person's contributions toward Postman's mission.\nOwn & deliver\nWe learn from our mistakes and adapt with ease. We push ourselves to take bold but smart risks, and we celebrate failures for the learnings we gain as a result.\nThe Postman API Platform\nThe Postman API Platform delivers high productivity for developers, great quality for APIs, and airtight governance for organizations across the world.\nCustomer stories\nSee a wide selection of detailed use cases from nearly every industry on the Postman customer stories page.\n500,000 companies use Postman\nMany of the world's top organizations, including 98% of the Fortune 500, are using the Postman API Platform today.\nThe investors\nPostman recently closed a $225 million Series D investment round led by existing investor Insight Partners, and joined by new investors Coatue, Battery Ventures, and BOND, along with existing investors CRV and Nexus Venture Partners.\nOur offices\nWe're a global company headquartered in San Francisco—with offices in Bangalore (where the company was founded) and Japan—and distributed team members on multiple continents.\nSan Francisco (HQ)\nOne Market Plaza\n1 Market Street\nSteuart Tower\nSuite 0800\nSan Francisco, CA 94105\n+1 415 796 6470\ninfo@postman.com\nBangalore\nBuilding no 310\n6th Main Road Indiranagar,\nBangalore, Karnataka 560038, India\nTokyo\nShin-Marunouchi Bldg\n10th Floor\n1-5-1 Marunouchi, Chiyoda-ku\nTokyo 100-6510, Japan\n〒100-6510東京都代田区丸の内1-5-1新丸の内ビルディング10F\n+81-3-6843-3777\ninfo-jp@postman.com\nWe're hiring\nIf you've read this far, we like you already. We're always searching for smart, nice people in all fields, so feel free to take a peek at our open positions.",
+        "emails": [
+          "info@postman.com",
+          "info-jp@postman.com"
+        ],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://www.postman.com/product/",
+        "title": "Postman: API engineering for your agents",
+        "description": "Postman is the AI-native platform for API engineering. Give your agents the skills and context to go from development to production faster, with fewer tokens.",
+        "headings": [
+          "API engineering for your agents",
+          "Postman platform capabilities",
+          "API client",
+          "API design",
+          "API documentation",
+          "API collaboration",
+          "API distribution",
+          "API testing",
+          "API monitoring",
+          "API security & governance",
+          "AI",
+          "What is Postman?",
+          "Equip your agents with pre-built skills",
+          "api-discovery",
+          "api-testing",
+          "api-mocking",
+          "api-monitoring",
+          "ci-integration",
+          "performance-testing",
+          "Ensure API quality at scale without adding more tools to your stack",
+          "Reduce rework with unified API workflows",
+          "Eliminate the speed vs. quality vs. security tradeoff",
+          "Build APIs ready for both humans and AI agents",
+          "Who uses Postman and what they use it for"
+        ],
+        "text": "API engineering\nfor your agents\nPostman is the AI-native platform for API engineering. Give your agents the skills, context, and security to go from development to production faster, with higher accuracy and fewer tokens.\nPostman platform capabilities\nAPI documentation\nAPI collaboration\nAPI testing\nAPI security & governance\nAI\nWhat is Postman?\nPostman is the AI-native platform for API engineering. As autonomous agents write, test, and ship code at machine speed, APIs face machine-volume traffic that human-paced processes can’t absorb. Postman helps teams design, test, document, monitor, and govern APIs in one connected system. Its Context Graph, CLI, and MCP Server give agents the API context they lack, so generated calls and tests reflect how systems really work. Fabric, Astropods, Fern, and Passport add the governance, security, and runtime controls agent traffic demands.\nEquip your agents with pre-built skills\nMARKETPLACE\nget the Postman plugin\nclaude plugin marketplace add anthropics/claude-plugins-officialclaude plugin install postman@claude-plugins-official\n- api-discovery Find and reuse the APIs already in your org\n- api-testing Generate request collections and assertions that catch regressions\n- api-mocking Spin up a mock server before the API exists\n- api-monitoring Watch live endpoints for uptime and drift\n- ci-integration Run collection and governance checks on every commit\n- performance-testing Simulate real-world load to surface bottlenecks\nMore skills\nTry these prompts\nEnsure API quality at scale without adding more tools to your stack\n- Reduce rework with unified API workflows Eliminate tool fragmentation and costly handoffs. Postman keeps specs, code, and documentation aligned with contract-first governance, bi-directional Git sync, and automated pipeline testing.\n- Eliminate the speed vs. quality vs. security tradeoff Stop sacrificing security for speed or slowing delivery for compliance. Pipeline-native testing catches failures at commit, automated compliance scanning enforces standards without blocking delivery, and encrypted secret management protects sensitive data so teams ship faster without compromising security.\n- Build APIs ready for both humans and AI agents Stop retrofitting APIs for AI compatibility. Postman's governance and standardization make every API discoverable, reliable, and machine-consumable from day one. Centralized catalogs maximize reuse across teams and MCP-powered agent compatibility extends your APIs to intelligent workflows. And coding agents drive Postman directly through the CLI, installing pre-built skills to run collections, tests, and API workflows without leaving the editor.\nWho uses Postman and what they use it for\n- Catch breaking API changes before release Run collections as automated tests in your CI pipeline with the Postman CLI, so a failing test stops the release instead of reaching production.\n- Keep specs, code, and documentation in sync Design APIs in Spec Hub and version collections and specs in your own Git repository with Native Git, so API changes follow the same review and branching workflow as code.\n- Enforce API standards across teams Apply built-in and custom governance rules, including Spectral support, and review the results in security and governance reports.\n- Give agents the context to work with your APIs Equip coding agents with the Postman CLI, plugin, and pre-built skills, and make your APIs available through the Postman MCP server. Then run and secure agents in production with Astropods, Fabric, and Passport.\n- Help other teams find and reuse your APIs Publish APIs to a Private or Public API Network, with team verification and universal search, so teams and partners can discover and reuse them.\nHow Postman works\n- 1. Create a workspace and add your API Design an API in Spec Hub, or import an existing API definition.\n- 2. Build and test requests Send requests with the API client and save them in collections, with environments, variables, and tests.\n- 3. Version and govern your work Version collections and specs in Git with Native Git, and check them against governance rules.\n- 4. Automate and monitor Run collections in your CI pipeline or from a coding agent with the Postman CLI, and schedule monitors to watch your APIs in production.\n- 5. Publish and share Publish documentation and share APIs through a Private or Public API Network.\nWhat it takes to get started\n- Platforms Postman runs as a desktop app for Windows, macOS, and Linux, and on the web.\n- Git hosts and CI Postman connects to GitHub, GitLab, and Azure DevOps for Git workflows, and runs in CI pipelines through the Postman CLI.\n- API gateways Deploy APIs to Azure API Management, Amazon API Gateway, and Apigee.\n- Coding agents Coding agents such as Claude, Codex, and Cursor can work with Postman through the Postman CLI, skills, and the Postman MCP server.\n- Plans Postman offers Free, Solo, Team, and Enterprise plans. The Free plan includes the API client, specs, mock servers, and 100 AI credits per month. Some capabilities depend on plan, so check what each includes on the pricing page.\nPostman powers the world’s APIs\nSling TV improves deployment cycles by 70% with Postman\nFrequently asked questions\nPostman is the AI-native platform for API engineering. It gives agents the skills, context, and security to work with your APIs, and gives developers, QA, platform, and governance teams one shared workspace to design, test, document, monitor, and govern them.\nYes, an",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://www.postman.com/customer-stories/anonymized/",
+        "title": "Building Products Manufacturer | Postman API Platform",
+        "description": "How a lean Salesforce support team turned Postman from a monitoring tool into a platform for visibility, automation, and governance.",
+        "headings": [
+          "How a Salesforce Support Team Built a Monitoring and Automation Platform with Postman",
+          "About",
+          "Results",
+          "The Challenge",
+          "The Solution",
+          "Start with monitoring, then keep going",
+          "From automation to insight: operational intelligence with Splunk",
+          "Automation at scale",
+          "The Outcome",
+          "Contact Enterprise sales",
+          "Customer stories"
+        ],
+        "text": "How a Salesforce Support Team Built a Monitoring and Automation Platform with Postman\nAbout\nThe company is a leading manufacturer of windows and doors. Its sales, ordering, partner, and customer-service operations all run heavily on Salesforce, so when the platform slows down or breaks, the business feels it.\nKeeping that environment healthy, reliable, and secure falls to a seven-person application support team. Over the past several years, two of its senior engineers led an effort to change what Postman meant to the team: from a simple monitoring tool into a platform for operational visibility, automation, governance analysis, and reporting.\nWhat began as a handful of monitors grew into more than two dozen production automations covering governance, user lifecycle management, partner operations, data maintenance, and operational reporting. Today, Postman monitors critical systems around the clock, feeds the team's Splunk dashboards with operational data, and sits at the core of how they manage Salesforce.\nResults\n24,000+ Postman monitor executions every month tracking platform health, licensing utilization, security posture, and integration availability.\nMore than two dozen production automations powered by Postman Flows supporting Salesforce administration, partner operations, governance, user lifecycle management, and support processes.\nAutomated data collection for Splunk, delivering platform metrics, governance data, and operational activity to dashboards, reporting, and analytics.\nOnboarding, offboarding, access reviews, license management, and data maintenance now run as automated, cross-system workflows.\nValue that far exceeds the platform's annual cost. Automation has reduced manual effort across support and business teams, enabling faster execution, greater consistency, and more time for higher-value work.\nThe Challenge\nWhen the support team inherited the Salesforce ecosystem, they found a serious gap. They had almost no way to see what was happening.\nThere were few tools to proactively watch platform health, integration availability, license consumption, or security posture. Support was reactive by default: problems surfaced only after users felt them or tickets came in.\n“We had almost no visibility.”\nManager, Application Support\nMeanwhile, a steady stream of repetitive work was eating engineering time. User administration, partner management, platform maintenance, and routine support tasks were all manual, leaving little room to improve the environment itself.\nThe team needed a way to see problems sooner, automate routine work, and scale support without building and maintaining custom applications.\nThe Solution\nStart with monitoring, then keep going\nThe journey began with Postman Monitors. The team started tracking vendor integrations, Salesforce platform indicators, license utilization, and other health metrics, with schedules matched to business risk. Some checks run every fifteen minutes, others once a day.\nThose monitors now execute more than 24,000 times a month, giving the team a constant view into the systems the business depends on.\nThen came a turning point. As their use of Postman grew, the team picked up Postman Flows and began automating operational work directly through Salesforce APIs.\n“Once we started working with Postman Flows, we realized we could do much more than monitoring. It opened up entirely new possibilities for how we could automate and support our environment.”\nFlows now handle:\n- User onboarding and offboarding\n- Access governance\n- Partner administration\n- Data maintenance and error remediation\n- Platform reporting\n- Support and administrative processes\nWith monitoring and automation in one platform, the team cut manual effort while gaining consistency, visibility, and speed.\nFrom automation to insight: operational intelligence with Splunk\nThe team didn't stop at automating work. They set out to measure it.\nMany Postman workflows generate platform statistics, license metrics, governance details, and automation activity, which flow into Splunk for reporting and analysis. The data covers:\n- Platform health\n- Security posture\n- License utilization\n- Automation activity\n- Operational trends\nWith that data in hand, engineers can quantify activity, spot emerging issues, track platform health over time, and make decisions based on evidence instead of manual analysis.\nAutomation at scale\nToday, more than two dozen production workflows span Salesforce operations, including user provisioning and deprovisioning, access governance reviews, partner lifecycle administration, data cleanup, platform statistics collection, exception handling, and license reporting.\nWork that once demanded manual effort now runs on its own, with consistent execution, auditability, and visibility. Engineers spend less time on repetitive administration and more time improving the systems they support.\n“Postman gave us the tools to build the tools we needed to get our work done. It was approachable, and it solved real problems.”\nThe Outcome\nFor the support team, Postman has grown far beyond API monitoring. It is now the foundation for monitoring, workflow automation, governance analysis, operational intelligence, and reporting across the Salesforce ecosystem.\nThat combination changed how the team works. Problems are caught earlier, platform health is easy to measure, processes run more consistently, and support resources are free to focus on higher-value initiatives.\n“With Postman, if you can d",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://www.postman.com/company/contact-sales/",
+        "title": "Contact Our Sales Team & Get Started | Postman",
+        "description": "Ready to get started with Postman? Our Postman team can contact you to talk about plans, pricing, add-ons, and more.",
+        "headings": [
+          "Contact sales"
+        ],
+        "text": "Skip to main content\nContact sales\nTell us a little bit more about your organization and we'll get in touch with you. You can also reach our sales team directly by phone at\n(888) 616-1665\n.\nLooking for support? Visit the\nPostman Support Center\nor email\nhelp@postman.com\nPartners requesting a quote or deal registration should submit their request through the\nPartner Portal",
+        "emails": [
+          "help@postman.com"
+        ],
+        "linkedin_urls": []
+      }
+    ],
+    "usage": {
+      "model": "openai/gpt-oss-120b",
+      "requests": 2,
+      "requests_with_usage": 2,
+      "input_tokens": 6071,
+      "output_tokens": 665,
+      "total_tokens": 6736,
+      "estimated_cost_usd": 0.0024755800000000002
+    },
+    "finding_citations": [
+      {
+        "field": "company_overview",
+        "value": "Postman is the AI-native platform for API engineering. Give your agents the skills, context, and security to go from development to production faster, with higher accuracy and fewer tokens.",
+        "source_url": "https://www.postman.com/product/",
+        "quote": "Postman is the AI-native platform for API engineering. Give your agents the skills, context, and security to go from development to production faster, with higher accuracy and fewer tokens."
+      },
+      {
+        "field": "target_audience",
+        "value": "developers, QA, platform, and governance teams",
+        "source_url": "https://www.postman.com/product/",
+        "quote": "developers, QA, platform, and governance teams"
+      },
+      {
+        "field": "contact_emails",
+        "value": "info@postman.com",
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "info-jp@postman.com",
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "help@postman.com",
+        "source_url": "https://www.postman.com/company/contact-sales/",
+        "quote": null
+      },
+      {
+        "field": "leadership_team",
+        "value": "Abhinav Asthana — CEO and co-founder",
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "quote": "Abhinav Asthana, Postman's CEO and co-founder, set out to create a tool that would simplify the API testing process."
+      },
+      {
+        "field": "company_name",
+        "value": "Postman",
+        "source_url": "https://www.postman.com/company/about-postman/",
+        "quote": "Postman"
+      }
+    ],
+    "crawl_errors": []
+  },
+  {
+    "company_name": "Supabase",
+    "company_overview": "Supabase helps you build and get to market faster and more cost-effectively using a composable platform of application services built on Postgres.",
+    "target_audience": [
+      "developers"
+    ],
+    "contact_emails": [
+      "legal@supabase.com",
+      "privacy@supabase.com",
+      "abuse@supabase.com",
+      "security@supabase.com",
+      "help-events@supabase.com"
+    ],
+    "leadership_team": [
+      {
+        "name": "Paul Copplestone",
+        "role": "CEO, Supabase",
+        "linkedin_url": null,
+        "source_url": "https://select.supabase.com/agenda"
+      },
+      {
+        "name": "Ant Wilson",
+        "role": "CTO, Supabase",
+        "linkedin_url": null,
+        "source_url": "https://select.supabase.com/agenda"
+      },
+      {
+        "name": "Deepthi Sigireddi",
+        "role": "Head of Databases, Supabase",
+        "linkedin_url": null,
+        "source_url": "https://select.supabase.com/agenda"
+      },
+      {
+        "name": "Sugu Sougoumarane",
+        "role": "Head of Multigres, Supabase",
+        "linkedin_url": null,
+        "source_url": "https://select.supabase.com/agenda"
+      }
+    ],
+    "sources": [
+      "https://supabase.com/",
+      "https://supabase.com/contact-us",
+      "https://select.supabase.com/agenda",
+      "https://supabase.com/solutions/developers"
+    ],
+    "domain": "supabase.com",
+    "data_confidence_score": 1.0,
+    "missing_information": [
+      "leadership_linkedin_urls"
+    ],
+    "extraction_status": "partial",
+    "errors": [
+      "https://supabase.com/company: ReadError:"
+    ],
+    "website_evidence": [
+      {
+        "url": "https://supabase.com/",
+        "title": "Supabase | The Postgres Development Platform",
+        "description": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
+        "headings": [
+          "Build in a weekend Scale to millions",
+          "Postgres Database",
+          "Authentication",
+          "Edge Functions",
+          "Storage",
+          "Realtime",
+          "Vector",
+          "Data APIs",
+          "Stay productive and manage your app without leaving the dashboard",
+          "Use Supabase with React",
+          "Kickstart your next project with production ready templates",
+          "How industry leaders are building with Supabase",
+          "Join the community",
+          "Open source from day one",
+          "Build in a weekend, scale to millions"
+        ],
+        "text": "Build in a weekendScale to millions\nStart your project with a Postgres database. Add Authentication, Data APIs, Edge Functions, Realtime Data, Storage, and Vector embeddings.\nStay productive and manage your app\nwithout leaving the dashboard\nUse Supabase with React\nimport { createClient } from '@supabase/supabase-js'\nconst supabase = createClient(\nprocess.env.SUPABASE_URL,\nprocess.env.SUPABASE_ANON_KEY\n)\nexport default function App() {\nconst [todos, setTodos] = useState([])\nuseEffect(() => {\nsupabase.from('todos').select('*')\n.then(({ data }) => setTodos(data))\n}, [])\nreturn <TodoList items={todos} />\n}\nKickstart your next project\nwith production ready templates\nView all examples\nStripe Subscriptions Starter\nThe all-in-one subscription starter kit for high-performance SaaS applications, powered by Stripe, Supabase, and Vercel.\nNext.js Starter\nA Next.js App Router template configured with cookie-based auth using Supabase, TypeScript and Tailwind CSS.\nAI Chatbot\nAn open-source AI chatbot app template built with Next.js, the Vercel AI SDK, OpenAI, and Supabase.\nLangChain + Next.js Starter\nStarter template and example use-cases for LangChain projects in Next.js, including chat, agents, and retrieval.\nFlutter User Management\nGet started with Supabase and Flutter by building a user management app with auth, file storage, and database.\nExpo React Native Starter\nAn extended version of create-t3-turbo implementing authentication on both the web and mobile applications.\nHow industry leaders\nare building with Supabase\nMore customer stories\nLovable\nPowering millions of AI-generated apps with a complete Supabase backend.\nLovable is about unlocking creativity for anyone. Only 1% of the population knows how to code. Lovable has unlocked that ability for the other 99%.\nBryan Byrne, Product Manager, Lovable\nJoin the community\nDiscover what our community has to say about their Supabase experience.\nJoin us on Discord\nOpen source from day one\nSupabase is built in the open because we believe great developer tools should be transparent, inspectable, and owned by the community. Read, contribute, self-host. You're never locked in, and always in control.",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://select.supabase.com/agenda",
+        "title": "Agenda",
+        "description": "The latest Supabase Select 26 agenda for the Main Stage and Build Stage.",
+        "headings": [
+          "Agenda"
+        ],
+        "text": "TIME(PT)TITLESPEAKERS\n- 09:00 — 10:00Doors Open & Breakfast\n- 10:00 — 10:50KeynoteREPLAY ↗Paul Copplestone, CEO, SupabaseAnt Wilson, CTO, Supabase\n- 10:50 — 11:15Andrew Ng (DeepLearning.AI)REPLAY ↗Andrew Ng, Founder, DeepLearning.AI\n- 11:15 — 11:35Deepthi Sigireddi (Supabase)REPLAY ↗Deepthi Sigireddi, Head of Databases, Supabase\n- 11:35 — 12:00Sugu Sougoumarane (Supabase)REPLAY ↗Sugu Sougoumarane, Head of Multigres, Supabase\n- 12:00 — 1:25Lunch\n- 1:30 — 1:55Michael Seibel (Y Combinator) & Dalton Caldwell (Standard Capital)REPLAY ↗Michael Seibel, Partner Emeritus, Y CombinatorDalton Caldwell, Co-Founder, Standard Capital\n- 2:05 — 2:30Thomas Dohmke (Entire) & Alana Goyal (Basecase)REPLAY ↗Thomas Dohmke, Co-Founder & CEO, EntireAlana Goyal, Founder & Managing Partner, Basecase\n- 2:40 — 3:05Parag Agrawal (Parallel) & Caryn Marooney (Coatue Management)REPLAY ↗Parag Agrawal, Founder, ParallelCaryn Marooney, General Partner, Coatue Management\n- 3:15 — 3:40Jeff Chan & Nikunj Handa (OpenAI)REPLAY ↗Jeff Chan, Engineering Lead, OpenAINikunj Handa, Head of Product, OpenAI\n- 3:50 — 4:15Garry Tan (Y Combinator)REPLAY ↗Garry Tan, President & CEO, Y Combinator\n- 4:25 — 4:50Amjad Masad (Replit)REPLAY ↗Amjad Masad, Co-Founder & CEO, Replit\n- 5:00 — 5:25Katelyn Lesse & Angela Jiang (Anthropic)REPLAY ↗Katelyn Lesse, Platform Engineering, AnthropicAngela Jiang, Head of Product, Anthropic\n- 5:35 — 6:00Steve Wozniak (Apple)NOT STREAMEDSteve Wozniak, Co-Founder, Apple\n- 6:15 — 8:00Closing Remarks & Party",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://supabase.com/contact/sales",
+        "title": "Contact Sales & Request a Demo | Supabase",
+        "description": "Book a demo to explore how Supabase can support your business growth",
+        "headings": [
+          "Talk to our Sales team"
+        ],
+        "text": "Skip to content\nSign in\nStart your project\nDashboard\nTalk to our Sales team\nBook a demo and set up a trial Enterprise account to see how Supabase's scalable features can accelerate your business growth and app development.\n\"\nMy biggest regret is not having gone with Supabase from the beginning.\nJakob Steinn, Co-founder & Tech Lead, Good Tape\nFirst Name\nLast Name\nCompany Email\nWhat are you interested in?\nRequest a demo\nBy submitting this form, I confirm that I have read and understood the\nPrivacy Policy\n.\nContact support\nif you need technical help\nJakob Steinn Co-founder & Tech Lead",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://supabase.com/contact-us",
+        "title": "Contact Us | Supabase",
+        "description": "Contact channels for support, legal, privacy, abuse, security, and grievance submissions",
+        "headings": [
+          "Contact Us",
+          "Legal",
+          "Privacy",
+          "Abuse & Acceptable Use",
+          "Security",
+          "Events",
+          "Grievance Officer"
+        ],
+        "text": "Skip to content\nSign in\nStart your project\nDashboard\nContact Us\nNeed help? Want to report something? Have a legal question?\nUse the right channel below so we can get you to the right team quickly.\nLegal\nlegal@supabase.com\nFor general legal inquiries.\nPrivacy\nprivacy@supabase.com\nFor questions about personal data, data subject rights requests, GDPR/CCPA inquiries, or how Supabase processes personal information.\nAbuse & Acceptable Use\nabuse@supabase.com\nTo report suspected violations of our\nAcceptable Use Policy\n, including spam, phishing, malware, or unlawful activity involving Supabase services.\nSecurity\nsecurity@supabase.com\nTo responsibly disclose potential security vulnerabilities or report suspected security incidents involving Supabase infrastructure or services.\nEvents\nhelp-events@supabase.com\nFor hackathon or event sponsorship requests. While we can't sponsor every event, we'd love to hear about yours. We'll follow up if it's a good fit.\nGrievance Officer\nAttn: Tracy Lane\nIn jurisdictions that require the designation of a Grievance Officer or similar compliance contact, Tracy Lane, General Counsel of Supabase, Inc., serves in that role. Formal complaints, regulatory inquiries, or legally required grievance submissions may be directed to the email above.\nSupabase will acknowledge receipt of grievances and respond within the timeframe required by applicable law.",
+        "emails": [
+          "legal@supabase.com",
+          "privacy@supabase.com",
+          "abuse@supabase.com",
+          "security@supabase.com",
+          "help-events@supabase.com"
+        ],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://supabase.com/support",
+        "title": "Help & Support | Supabase",
+        "description": "Find help and support for Supabase. Our Support team provide answers on all types of issues, including account information, billing, and refunds.",
+        "headings": [
+          "Support",
+          "Community support",
+          "Issues",
+          "Feature requests",
+          "Can’t find what you’re looking for?"
+        ],
+        "text": "Skip to content\nSign in\nStart your project\nDashboard\nSupport\nHello, how can we help?\nK\nCommunity support\nOur Discord community can help with code-related issues. Many questions are answered in minutes.\nJoin us on Discord\nIssues\nFound a bug? We’d love to hear about it in our GitHub issues.\nReport an issue\nFeature requests\nWant to suggest a new feature? Share it with us on GitHub discussions.\nSuggest a feature\nCan’t find what you’re looking for?\nThe Supabase Support Team is ready to help.\nResponse time for support tickets will vary depending on plan type and severity of the issue.\nContact enterprise sales\nOpen support ticket",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://supabase.com/solutions/developers",
+        "title": "Supabase for Developers",
+        "description": "Build fast. Scale easily. Trust your tech stack.",
+        "headings": [
+          "Build fast. Scale easily. Trust your stack.",
+          "Why developers choose Supabase",
+          "Supabase helps you build",
+          "Database",
+          "Authentication",
+          "Role-Based Access Control",
+          "Realtime",
+          "Storage",
+          "Edge Functions",
+          "Vectors",
+          "Row Level Security",
+          "Build faster with Supabase",
+          "AI Assistant",
+          "MCP Server",
+          "Auto-generated APIs",
+          "Foreign Data Wrappers",
+          "Instant and secure deployment",
+          "Observability",
+          "Top performance, at any scale",
+          "Postgres at its core",
+          "Horizontal & Vertical Scaling",
+          "Multi-region Options",
+          "High Availability Architecture",
+          "Point-in-Time Recovery"
+        ],
+        "text": "Why developers choose Supabase\nSupabase helps you build and get to market faster and more cost-effectively using a composable platform of application services built on Postgres. Supabase scales as your business grows.\n- Easy to use Spin up a Postgres database in seconds, manage your backend with an intuitive dashboard, and integrate with any framework. No complex setup required.\n- Complete development platform Supabase offers a fully integrated suite of tools including authentication, storage, edge functions, real-time subscriptions, and vector search. Developers don’t have to stitch together multiple services. Use one or all.\n- Scalable and dependable Built on Postgres, Supabase provides enterprise-grade performance, high availability, and the flexibility to grow without vendor lock-in.\nSupabase helps you build\nSupabase includes everything you need to create the perfect app for your brand, business, or just for fun.\nDatabase\nA fully managed Postgres database.\nNo forks: 100% pure Postgres.\n- 100% portable\n- Built-in Auth with RLS\n- Easy to extend\n| NAME | PUBLICATION |\n|---|---|\n| Jon Meyers | All |\n| Chris Martin | All |\n| Amy Quek | No |\n| Riccardo Bussetti | No |\n| Beng Eu | All |\n| Tyler Hillery | All |\nAuthentication\nSecure authentication with email/password, magic links, OAuth (Google, GitHub, Twitter, etc.), SAML, SSO, and phone/SMS OTP.\nRole-Based Access Control\nSecure your data properly.\nRealtime\nPostgres replication enables live sync functionality for collaborative applications.\nStorage\nScalable S3-compatible object storage for managing files, images, and videos.\nEdge Functions\nServerless functions powered by Deno, deployed globally for low-latency execution.\nVectors\npgvector extensionfor AI/ML applications, enabling fast semantic search and embedding storage.\nRow Level Security\nGranular access control policies to secure data at the row level.\nBuild faster with Supabase\nFeatures that help developers move quickly and focus.\nAI Assistant\nA single panel that persists across the Supabase Dashboard and maintains context across AI prompts.\nEntity: Auth\nSchema:\nIssue: We have detected that you have enabled the email provider with an expiry time of more than an hour. It is recommended to set this value to less th...\nMCP Server\nConnect your favorite AI tools such as Cursor or Claude directly with Supabase.\nAuto-generated APIs\nLearn SQL when you're ready. In the meantime, Supabase generates automatic APIs to make coding a lot easier.\nForeign Data Wrappers\nConnect Supabase to BigQuery, Snowflake, ClickHouse, and external APIs for seamless integrations.\nInstant and secure deployment\nNo need to set up servers, manage DevOps, or tweak security settings.\nObservability\nBuilt-in logs, query performance tools, and security insights for easy debugging.\nTop performance,\nat any scale\nSupabase ensures optimal database performance at any scale, so you can focus on innovating and growing without worrying about infrastructure limitations — whether you're handling high-traffic applications, complex queries, or massive data volumes.\n44,000,000+\n200,000+\nPostgres at its core\nACID-compliant, battle-tested database trusted by enterprises and startups.\nHorizontal & Vertical Scaling\nScale compute and storage independently, including support for read replicas.\nMulti-region Options\nDeploy in your chosen region with optional read replicas in other regions for global availability.\nHigh Availability Architecture\nEnterprise plans offer failover and redundancy for mission-critical applications.\nPoint-in-Time Recovery\nRestore your database to any point in time for disaster recovery.\nAutomatic Backups\nDaily backups with retention policies for added security.\nTrusted for medical records, missions to the moon, and everything in between\nKeep your data secure with SOC 2, HIPAA, and GDPR compliance. Your customers' data is encrypted at rest and in transit, with built-in tools for monitoring and managing security threats.\n- SOC 2 Type II certified\n- HIPAA compliance\n- DDoS Protection\n- Multi-factor Authentication\n- Vulnerability Management\n- Role-based access control\n- Database Audit Logs\n- Security Advisors\n- Encrypted Storage\n- Network restrictions\nChoose your platform to start building in seconds\nOr, start with Supabase AI Prompts\n1. Install @supabase/supabase-js and @supabase/ssr packages.\n2. Set up environment variables.\n3. Write two utility functions with `createClient` functions to create a browser client and a server client.\n4. Hook up middlewar",
+        "emails": [],
+        "linkedin_urls": []
+      }
+    ],
+    "usage": {
+      "model": "openai/gpt-oss-120b",
+      "requests": 3,
+      "requests_with_usage": 2,
+      "input_tokens": 4894,
+      "output_tokens": 887,
+      "total_tokens": 5781,
+      "estimated_cost_usd": 0.00224479
+    },
+    "finding_citations": [
+      {
+        "field": "company_name",
+        "value": "Supabase",
+        "source_url": "https://supabase.com/",
+        "quote": "Supabase | The Postgres Development Platform"
+      },
+      {
+        "field": "contact_emails",
+        "value": "legal@supabase.com",
+        "source_url": "https://supabase.com/contact-us",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "privacy@supabase.com",
+        "source_url": "https://supabase.com/contact-us",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "abuse@supabase.com",
+        "source_url": "https://supabase.com/contact-us",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "security@supabase.com",
+        "source_url": "https://supabase.com/contact-us",
+        "quote": null
+      },
+      {
+        "field": "contact_emails",
+        "value": "help-events@supabase.com",
+        "source_url": "https://supabase.com/contact-us",
+        "quote": null
+      },
+      {
+        "field": "leadership_team",
+        "value": "Paul Copplestone — CEO, Supabase",
+        "source_url": "https://select.supabase.com/agenda",
+        "quote": "Paul Copplestone, CEO, Supabase"
+      },
+      {
+        "field": "leadership_team",
+        "value": "Ant Wilson — CTO, Supabase",
+        "source_url": "https://select.supabase.com/agenda",
+        "quote": "Ant Wilson, CTO, Supabase"
+      },
+      {
+        "field": "leadership_team",
+        "value": "Deepthi Sigireddi — Head of Databases, Supabase",
+        "source_url": "https://select.supabase.com/agenda",
+        "quote": "Deepthi Sigireddi, Head of Databases, Supabase"
+      },
+      {
+        "field": "leadership_team",
+        "value": "Sugu Sougoumarane — Head of Multigres, Supabase",
+        "source_url": "https://select.supabase.com/agenda",
+        "quote": "Sugu Sougoumarane, Head of Multigres, Supabase"
+      },
+      {
+        "field": "company_overview",
+        "value": "Supabase helps you build and get to market faster and more cost-effectively using a composable platform of application services built on Postgres.",
+        "source_url": "https://supabase.com/solutions/developers",
+        "quote": "Supabase helps you build and get to market faster and more cost-effectively using a composable platform of application services built on Postgres."
+      },
+      {
+        "field": "target_audience",
+        "value": "developers",
+        "source_url": "https://supabase.com/solutions/developers",
+        "quote": "Why developers choose Supabase"
+      }
+    ],
+    "crawl_errors": [
+      "https://supabase.com/company: ReadError:"
+    ]
+  },
+  {
+    "company_name": "Vapi",
+    "company_overview": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
+    "target_audience": [
+      "teams that need reliability, scale, and support"
+    ],
+    "contact_emails": [
+      "support@vapi.ai"
+    ],
+    "leadership_team": [
+      {
+        "name": "Jordan Dearsley",
+        "role": "CEO",
+        "linkedin_url": null,
+        "source_url": "https://vapi.ai/blog/vapicon-2026-round-up-recordings"
+      }
+    ],
+    "sources": [
+      "https://vapi.ai/",
+      "https://vapi.ai/sales",
+      "https://docs.vapi.ai/support",
+      "https://vapi.ai/blog/vapicon-2026-round-up-recordings"
+    ],
+    "domain": "vapi.ai",
+    "data_confidence_score": 1.0,
+    "missing_information": [
+      "leadership_linkedin_urls"
+    ],
+    "extraction_status": "partial",
+    "errors": [],
+    "website_evidence": [
+      {
+        "url": "https://vapi.ai/",
+        "title": "Vapi - Build Advanced Voice AI Agents",
+        "description": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
+        "headings": [
+          "Voice agents for builders",
+          "One platform for all your voice agents.",
+          "Build, test, and deploy in minutes.",
+          "Ship better agents. Faster. Every time.",
+          "Hear for yourself",
+          "API-native by design",
+          "Enterprise-ready capabilities",
+          "Everyday Calls. Extraordinary Outcomes."
+        ],
+        "text": "\"When Ring customers call in, they expect fast, high-quality support. We went from zero to production in two weeks, and 100% of our inbound volume now runs through Vapi. Most importantly, we've maintained our high bar of support for our customers and CSAT scores have improved.\"\nJason Mitura\nVP of Software Development\nTrusted at enterprise scale\nUnified Platform\nOne platform for all your voice agents.\nOrchestration, real-time monitoring, and enterprise-grade configurability built for scale.\nBuild, test, and deploy in minutes.\nConfigure everything from voice and conversation flow, to telephony and integrations. Vapi handles the infrastructure so you can go from prompt to production fast.\nShip better agents. Faster. Every time.\nTrack what's working across every call, surface what isn't, and continuously improve the experiences that drive your business forward.\nHear for yourself\n1-844-HEY-VAPI\nIntegrations\nAPI-native by design\nBuilt for Enterprises\nEnterprise-ready capabilities\nEverything a Fortune 100 needs to deploy at scale\nSupport SLA\nContractual uptime and performance guarantees, with reserved capacity sized to your volume.\nDedicated Deployment Support\nA dedicated engineer embedded in your team to get you live in a week.\nSSO, OAuth, and RBAC\nEnterprise sign-on, OAuth2 for secure integrations, and granular access controls.\nScalable Infrastructure\nScale up to millions of calls with sub-500ms latency.\nAI Guardrails\nBuilt-in conversation guardrails prevent model hallucinations and ensure data integrity.\nSOC 2, HIPAA, and PCI compliant\nBuild agents that meet the standards your business runs on.\nLeading Latin American Automotive Marketplace\n\"We reached profitability in Mexico due to this transformation. We're serving twice the customers we were before... and we did this while focusing on the most important part that was the level of service and the experience that our customers were having.\"\nAlejandro Maza,Chief Product & AI Officer, Kavak\nEveryday Calls. Extraordinary Outcomes.\n1 Billion\ncalls supported\n99.9%\nuptime for enterprise clients\n2.5M+\nagents launched\n1M+\ndevelopers\n<500ms\naverage latency",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://vapi.ai/blog/vapicon-2026-round-up-recordings",
+        "title": "VapiCon 2026: Agent Loop, voice agents in production, and what’s on the Frontier - Vapi AI Blog",
+        "description": "VapiCon 2026: Agent Loop, voice agents in production, and what’s on the Frontier — insights, guidance, and practical detail on company news and building voice AI agents, from the Vapi engineering team.",
+        "headings": [
+          "VapiCon 2026: Agent Loop, voice agents in production, and what’s on the Frontier",
+          "Product keynote: Introducing Agent Loop",
+          "Vapi users deploying voice AI at Scale",
+          "Partners and industry leaders on where voice is headed",
+          "Watch the sessions",
+          "Table of Contents",
+          "Read More",
+          "Meet Jeff Liu, Vapi’s New SVP of Engineering",
+          "The Frontier Voice AI summit is back. Here's who's coming.",
+          "GPT-Live is coming to Vapi: private beta and public waitlist",
+          "VapiCon 2026: the first-ever voice AI summit returns this November",
+          "Driving the future of Voice: Meet Vapi's New VP of Product",
+          "Meet Jayson Noland, Vapi's New CFO and The Numbers Leader Betting Big on Voice",
+          "Our response to the June 3, 2026 supply chain incident",
+          "AGI is here. Why am I still on hold?",
+          "Introducing Enhanced Security Mode: Enterprise-Grade Audio Security for Voice AI",
+          "Give Your OpenClaw Agent a Voice: Adding Phone Calls with Vapi Skills",
+          "Announcing Vapi Voices Beta: Lower Cost, Lower Latency for High-volume Voice AI",
+          "Structured Outputs: Extract validated data from voice AI calls",
+          "GPT-5.1 Just Fixed the Thing That's Been Bugging Me for Years",
+          "From Existential Crisis to the Super Bowl of Voice",
+          "Build Using Free Cartesia Sonic 3 TTS All Week on Vapi",
+          "Build with Free, Unlimited MiniMax TTS All Week on Vapi",
+          "Everything We Shipped in August 2025"
+        ],
+        "text": "VapiCon 2026: Agent Loop, voice agents in production, and what’s on the Frontier\nVapi Editorial Team • Dec 02, 2026\n5 min read\nShare\n1,200 builders packed Fort Mason in San Francisco on November 11 and 12 for VapiCon 2026. Our CEO, Jordan Dearsley, announced new products on stage, including Agent Loop, a new harness built on Vapi that builds your voice agent, scores every call against your business goal, and keeps improving it on its own. Additionally, customers shared lessons from the voice deployments they run in production, and the people building the models underneath talked about where voice is headed. Here’s what happened during two action-packed days at VapiCon.\nProduct keynote: Introducing Agent Loop\nThe day started with the product keynote. Jordan laid out Vapi’s vision: a business that can talk to millions of customers and make each one feel like the only one. To get businesses there, he announced Agent Loop, coming soon, and opened a public waitlist.\nAgent Loop starts from a simple idea: onboarding an AI agent should feel like onboarding a new employee. Give it a goal, guardrails, and the knowledge and tools to do the job. Let it ask for help when it needs it. Then let it work, and let it get better from the calls it’s already taking.\nUnder the hood, Agent Loop is a self-improving harness on top of the Vapi platform, with what Vapi has learned from a billion calls baked in. You set a goal in your own business terms, and it runs a loop to close the gap: Composer builds the first version from your goal and context, Agent Loop checks every call against the goal and finds the biggest issue, and Composer drafts a fix as a new version. If the number moves, it rolls out. If not, it learns and tries again, and the loop keeps running until it hits the goal. Because it is built on Vapi, every dial is yours to turn, and everything is available through the API and MCP. Simulations and versioning are live today, and Call Health, Improvements, and Experiments come to the platform in Q4.\nThe full Agent Loop experience is planned for Q1. It is built to make Vapi work by default for teams without dedicated engineering resources or a professional services budget. Join the waitlist, or watch the full keynote below.\nVapi users deploying voice AI at Scale\nThe customer sessions focused on voice agents already taking real calls and delivering critical business value.\nKavak. Alejandro Maza, Chief AI & Product Officer at Kavak, sat down with Jordan on how the largest used car marketplace in Latin America rebuilt itself around customer relationships instead of transactions. After a declining first six weeks, Kavak’s agents began outperforming its human teams and went from serving 1% of customers to nearly all of them. Today, 300,000 to 400,000 agents wake up at Kavak every day: each customer has an agent, and so does each car.\nCentria Autism. Pawanjit Singh, CIO of Centria Healthcare, joined Vapi’s Engineering Manager, Steven Diaz, for a fireside chat on using voice AI to expand access to autism care, where clinicians are in short supply, and families can wait months for therapy. They took the recruiting agent from idea to prototype in four days. It now runs screening interviews in a hiring process that sees close to 1,500 candidates a week, and the time from application to a new hire being ready to work with families fell from 63 days to 37. Watch the session.\nIntuit. Siddeshwaraswamy Avaragolla Math, Principal Engineer at Intuit, opened the “Voice AI in the Wild” session with Payment Agent, built for QuickBooks small businesses. 59% of small businesses report invoices more than 30 days overdue, up from 47% a year earlier, so the agent calls the customer about the overdue invoice, answers questions, and texts a secure payment link. Watch the session.\nNHS’s Smart General Practice. Chris Manko, CTO of the NHS’s Smart General Practice, explained how his team built a working agent on Vapi in two months after a seven-month agency build had produced nothing viable, and by July it was taking 30,000 calls a month across a few practices. Watch the session.\nCityblock Health. Alberto Lopez Toledo, CTO, Joshua Ruminski, SVP of Member Engagement & Experience, and Sam Loewner, VP of Member Experience, joined Shoham Shitrit, tech lead at Percepta, and Vapi’s Lisa Gohil for a panel on patient experience. Cityblock serves Medicare and Medicaid members, and an AI agent now answers every inbound call. Rescheduling an appointment now averages just under two minutes, against about seven with a human. Watch the session.\nPartners and industry leaders on where voice is headed\nJustin Uberti, Head of Realtime AI at OpenAI, presented “Skipping Turns,” a look at the architecture behind GPT-Live. He described GPT-Live as a third-generation architecture, after cascades and speech-to-speech, that replaces the turn detector with a full-duplex model that listens and speaks continuously, delegating deeper reasoning and tool calls to a larger model in the",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://vapi.ai/sales",
+        "title": "Contact Sales - VAPI",
+        "description": "Talk to a Vapi voice AI expert about Vapi Scale — enterprise voice infrastructure with 99.9% uptime, sub-500ms latency at millions of calls, conversational guardrails, and SOC2, HIPAA, and PCI compliance.",
+        "headings": [
+          "Talk to a Voice AI expert"
+        ],
+        "text": "Skip to main content\nRecursive self-improvement is here. Get early access to Agent Loop\nJoin the waitlist\nAgent Loop is coming\nSchedule a Demo\nTalk to a\nVoice AI expert\nVapi Scale is built for teams that need reliability, scale, and support.\nCustom real-time audio infrastructure with 99.9% uptime.\nScale to millions of calls with sub-500ms latency.\nConversational guardrails to keep you and your customers safe.\nSOC2, HIPAA, & PCI compliant\nTrusted at enterprise scale\nFirst Name\n*\nLast Name\nCompany Name\nJob Title\nWork Email\nPhone Number\n🇺🇸\nYearly Call Volume (Minutes)\nSelect an option\nHow can we help you?\nI'd like Vapi to contact me by phone or text at the number above. Some messages may be automated or AI-generated - we'll keep it relevant, and you can always opt out.\nSubmit",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://docs.vapi.ai/support",
+        "title": "Support | Vapi",
+        "description": "Get help with your Vapi projects through the Discord developer community, email support, and the channels included with Success Packages.",
+        "headings": [
+          "Support",
+          "Support options",
+          "Feature requests and bug reports",
+          "Additional resources"
+        ],
+        "text": "Support\nThe Success Package details on this page apply to subscriptions using the current pricing model. If you use legacy pricing, your existing support terms continue to apply.\nSupport options\nYour support channels and response commitments depend on your subscription’s billing option. Without a Success Package, Usage only includes documentation, peer-to-peer help from the Vapi Discord community, and email support without a response service-level agreement. A Success Package applies to every organization in the subscription. See Pricing and Success Packages for the support and service-level agreements included with each billing option.\nFor the fastest response, Pro and Premier customers should use their dedicated support channels.\nFeature requests and bug reports\nWe welcome feature requests and feedback from our users to help improve Vapi. You can:\nWe actively monitor and prioritize feature requests based on user votes and feedback. Popular requests help inform our product roadmap.\nAdditional resources\nAccess helpful reference materials to better understand Vapi’s platform and get answers to common questions:",
+        "emails": [
+          "support@vapi.ai"
+        ],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://vapi.ai/pricing",
+        "title": "Vapi - Build Advanced Voice AI Agents",
+        "description": "Build, test, and deploy advanced voice AI agents in minutes with Vapi. The platform for developers creating conversational voice AI.",
+        "headings": [
+          "Pricing aligned to your needs",
+          "How many minutes do you plan to use per month?",
+          "Choose your Success Package",
+          "No Success Package",
+          "Core",
+          "Pro",
+          "Premier",
+          "Frequently asked",
+          "Own your voice agents."
+        ],
+        "text": "Pricing\nPricing aligned to your needs\nCalculator\nHow many minutes do you plan to use per month?\nTranscriber\nDeepgram\n$0.0095 - $0.0099/min\nIntelligence Model\nOpenAI\n$0.0077 - $0.0452/min\nVoice\nElevenLabs\n$0.0146 - $0.0238/min\nNo Success Package\nGet started for free, and then pay only for the minutes that run\nBy Usage\nIncluded\n- $5 free credits to get you started\n- 2 organizations\n- 1 included Vapi phone number\n- 4 concurrent calls\n- 14 days raw data retention\n- Full model catalog\n- Full platform access\n- Peer to peer support via Discord community\n- Email support without SLA\nChoose your Success Package\nCore\nFor builders & early teams\n$29\n/ month\n- 5 included Vapi phone numbers\n- 10 concurrent calls\n- 30 days raw data retention\n- ZDR included\n- Email support\n- 2 business day response SLA\nPro\nFor scaling teams in production\n$999\n10% of Vapi hosting fee\n$999/mo minimum\n- 10 organizations\n- 10 included Vapi phone numbers\n- 30 concurrent calls\n- 180 days raw data retention\n- RBAC + ZDR\n- Email + dedicated Slack support\n- 1 business day response SLA\n- 99% uptime SLA\nPremier\nFor sophisticated orgs scaling voice agents, with packages to fit your needs\n- Elevated orgs, concurrency, and data retention\n- Custom number of Vapi phone numbers\n- Priority support\n- Named support team with Agent Strategist, FDE Advisor, and onboarding support\n- 1 hour for P0 response SLA\n- 99.9% uptime SLA\n- Custom RBAC + ZDR + SSO\n- Dedicated SIP available\nAdditional concurrency and organizations can be added as add-ons.\nAdd-ons\nAdditional concurrency and organizations can be added as add-ons at any package.\nHIPAA compliance\nHIPAA eligible data handling. Standard Data Processing Agreement and Business Associate Agreement\n$2,000\nAdditional concurrency\nExtra concurrent call lines beyond your package default\n$10\n/ line / month\nAdditional organizations\nExtra workspaces beyond your package default\n$20\n/ organization / month\nIncluded with every plan\nUnlimited agents\nPay only for the minutes you consume\nModels\nProvider costs with no markup\nCritical monitoring\nMonitor the potential issues most important to you\nTesting & simulation\nSimulate calls before they reach your customers\nA fully managed platform\nNo need to build infrastructure from scratch.\nControl\nYou own and operate your agents, models, and data\nYour Estimate\nWhat’s included\nCompliance monitoring\nReady when you are\nTalk with our AI agent or use our contact form. We’ll get you in touch with the right person.\nContact sales\nPlans\nStart on usage only, or add a success package from day one. No minimum minutes required.\n$0\nto start\nPre-paid, $0.05/min Vapi hosting.\nModels pass-through at cost\nPre-paid, auto-renew\n10%\nof Vapi hosting fee\nCustom\nDirect sales only\nQuestions",
+        "emails": [],
+        "linkedin_urls": []
+      },
+      {
+        "url": "https://docs.vapi.ai/billing/pricing-and-success-packages",
+        "title": "Pricing and Success Packages | Vapi",
+        "description": "Learn how Usage only, optional Success Packages, and add-ons determine usage charges, support, service commitments, and capacity.",
+        "headings": [
+          "Pricing and Success Packages",
+          "Estimate costs",
+          "Usage only",
+          "Success Packages",
+          "What’s included",
+          "Buy a Success Package",
+          "Open Billing & Payment",
+          "Open Packages",
+          "Select a package",
+          "Add-ons",
+          "Related"
+        ],
+        "text": "Pricing and Success Packages\nUnderstand Usage only, optional Success Packages, and add-ons\nA subscription is the billing and entitlement scope for one or more organizations. Every subscription starts with usage-based billing. Without an optional Success Package, you use Usage only. Usage-based charges remain active when you add a Success Package or add-ons.\nA Success Package adds support, service commitments, and higher included limits. Add-ons increase individual capabilities without replacing usage-based billing or your Success Package.\nEstimate costs\nUse the Calculator on the Vapi pricing page to estimate your monthly cost. Set your minutes and choose your transcriber, model, and voice providers. The calculator breaks the estimate down into hosting, transcriber, model, voice, and transport costs.\nTo review costs for a completed call, open its call log and check the Call Cost tab when available.\nUsage only\nWith Usage only, you pay a per-minute hosting fee, plus the model, voice, transcriber, and telephony costs for each call.\nChats cost $0.005 per turn, plus the model and tool costs for that turn. The same rate applies to chat simulations and, starting December 15, 2026, to evals. See Eval pricing.\nUsage only includes the documentation, peer-to-peer help from the Vapi Discord community, email support without a response service-level agreement, and the base limits shown in What’s included.\nEvery minute your assistants run is billed. Usage only does not include a response or uptime service-level agreement. A response service-level agreement starts with Core.\nSuccess Packages\nA Success Package is an optional package added to a subscription. It does not change how usage is billed. It adds higher support, service commitments, larger capacity, and compliance and governance options. The package applies to every organization in the subscription. Those organizations share the subscription’s concurrent call lines.\nUsage-based billing remains active when you add Core, Pro, or Premier.\nCore has a fixed monthly price. Pro pricing scales with Vapi hosting spend and has a monthly minimum. Premier pricing and terms depend on your agreement.\nWhat’s included\nUnder the current pricing model, Usage only and each Success Package include the limits and capabilities below. For current prices, see the Vapi pricing page.\nPremier limits are custom; your agreement defines what is included.\nTo keep call and chat data longer, add the data retention add-on. See Buy compliance and data add-ons.\nVapi’s EU region is available only with the Premier Success Package. Contact sales to discuss EU access.\nBuy a Success Package\nBuy Core or Pro directly from the Vapi Dashboard:\nYour new package limits apply after you complete the purchase.\nPremier has custom pricing and terms. Select Contact sales on the Premier package and submit the form. An account team member follows up to set custom terms.\nAdd-ons\nAdd-ons increase a specific capability without replacing usage-based billing or changing your Success Package. You can add them directly to Usage only or use them alongside Core, Pro, or Premier.\nAvailable add-ons include additional concurrent call lines, additional organizations, 60-day data retention, and HIPAA compliance. Zero data retention (ZDR) is included in Core and Pro, and is not available as an add-on on Usage only. See Manage Success Packages and add-ons.\nPurchase methods depend on your billing arrangement. See the Vapi pricing page for current options and prices.",
+        "emails": [],
+        "linkedin_urls": []
+      }
+    ],
+    "usage": {
+      "model": "openai/gpt-oss-120b",
+      "requests": 4,
+      "requests_with_usage": 2,
+      "input_tokens": 6136,
+      "output_tokens": 631,
+      "total_tokens": 6767,
+      "estimated_cost_usd": 0.00247289
+    },
+    "finding_citations": [
+      {
+        "field": "company_overview",
+        "value": "Build, test, and deploy advanced voice AI agents in minutes with Vapi.",
+        "source_url": "https://vapi.ai/",
+        "quote": "Build, test, and deploy advanced voice AI agents in minutes with Vapi."
+      },
+      {
+        "field": "company_overview",
+        "value": "The platform for developers creating conversational voice AI.",
+        "source_url": "https://vapi.ai/",
+        "quote": "The platform for developers creating conversational voice AI."
+      },
+      {
+        "field": "target_audience",
+        "value": "teams that need reliability, scale, and support",
+        "source_url": "https://vapi.ai/sales",
+        "quote": "Vapi Scale is built for teams that need reliability, scale, and support."
+      },
+      {
+        "field": "contact_emails",
+        "value": "support@vapi.ai",
+        "source_url": "https://docs.vapi.ai/support",
+        "quote": null
+      },
+      {
+        "field": "leadership_team",
+        "value": "Jordan Dearsley — CEO",
+        "source_url": "https://vapi.ai/blog/vapicon-2026-round-up-recordings",
+        "quote": "Our CEO, Jordan Dearsley, announced new products on stage, including Agent Loop, a new harness built on Vapi that builds your voice agent, scores every call against your business goal, and keeps improving it on its own."
+      },
+      {
+        "field": "company_name",
+        "value": "Vapi",
+        "source_url": "https://vapi.ai/",
+        "quote": "Vapi"
+      }
+    ],
+    "crawl_errors": []
+  }
+]

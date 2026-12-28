@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; color: #172439; background: #eef2f7; }
+body { margin: 0; }
+main { max-width: 1160px; padding: clamp(20px, 5vw, 72px) clamp(16px, 4vw, 52px); margin: auto; }
+header { border-bottom: 1px solid #ccd5e0; margin-bottom: 30px; padding-bottom: 22px; }
+header p, .hint, #result-source { color: #4c5b70; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.05em; line-height: 1.06; margin: 0 0 12px; }
+h2 { font-size: 1.25rem; margin: 0 0 14px; }
+h3 { font-size: 1.45rem; margin: 0; line-height: 1.2; }
+h4 { font-size: .9rem; margin: 16px 0 5px; }
+p { margin: 0 0 10px; }
+.layout { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel, article { background: #fff; border: 1px solid #d5dce6; border-radius: 10px; padding: 20px; }
+article { margin-bottom: 12px; }
+label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: 5px; }
+input, button { font: inherit; min-height: 40px; border-radius: 6px; }
+input { border: 1px solid #98a9bf; width: 100%; padding: 6px 9px; color: #172439; }
+button { background: #18489a; color: white; border: 1px solid transparent; padding: 6px 13px; cursor: pointer; }
+button:disabled { opacity: .58; cursor: default; }
+button.secondary { background: #f4f7fb; color: #174587; border: 1px solid #b9c9df; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #356dec; outline-offset: 2px; }
+.domain-field { margin-bottom: 12px; }
+.domain-controls { display: flex; gap: 6px; }
+#run { width: 100%; margin-top: 10px; }
+#status { font-size: .9rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+#status.error { color: #91262d; }
+#access { margin-top: 12px; }
+#access[hidden] { display: none; }
+.hint { font-size: .83rem; margin-top: 8px; overflow-wrap: anywhere; }
+.result-heading, .card-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+.card-heading p { color: #355376; font-size: .85rem; margin: 0; }
+.card-heading { margin-bottom: 12px; }
+ul { padding-left: 18px; margin: 4px 0 9px; }
+li, a { overflow-wrap: anywhere; }
+details { margin-top: 14px; font-size: .9rem; }
+summary { cursor: pointer; font-weight: 600; }
+a { color: #194c9c; }
+@media (max-width: 730px) { .layout { grid-template-columns: 1fr; } }

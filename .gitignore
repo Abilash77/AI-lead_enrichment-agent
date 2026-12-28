@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+credentials*.json
+secrets*.json
+.venv/
+__pycache__/
+.pytest_cache/
+logs/*
+!logs/.gitkeep
+output/.enrichment-*
+output/*-local.json
+*.log
