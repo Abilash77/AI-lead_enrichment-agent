@@ -36,3 +36,6 @@ details { margin-top: 14px; font-size: .9rem; }
 summary { cursor: pointer; font-weight: 600; }
 a { color: #194c9c; }
 @media (max-width: 730px) { .layout { grid-template-columns: 1fr; } }
+[data-deployment="pages"] .layout { display: block; }
+[data-deployment="pages"] #results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+[data-deployment="pages"] article { margin: 0; }

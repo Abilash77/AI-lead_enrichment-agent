@@ -14,3 +14,4 @@ logs/*
 output/.enrichment-*
 output/*-local.json
 *.log
+.pages-build/

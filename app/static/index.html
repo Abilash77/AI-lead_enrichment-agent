@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Lead Enrichment Agent</title>
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/app.js" defer></script>
+  <link rel="stylesheet" href="./static/style.css">
+  <script src="./static/app.js" defer></script>
 </head>
 <body>
   <main>
     <header>
       <h1>AI Lead Enrichment Agent</h1>
       <p>Research public company websites and review source-linked profiles, contacts, and leadership findings.</p>
+      <p id="pages-caption" hidden>This public preview shows the verified submission results. Live enrichment is available in the local FastAPI app.</p>
     </header>
     <div class="layout">
-      <section class="panel" aria-labelledby="job-title">
+      <section id="job-panel" class="panel" aria-labelledby="job-title">
         <h2 id="job-title">Run enrichment</h2>
         <form id="enrichment">
           <div id="domains"></div>

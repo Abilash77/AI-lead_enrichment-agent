@@ -53,7 +53,7 @@ pytest.ini          Test discovery settings
 requirements.txt    Runtime dependencies
 requirements-dev.txt Runtime and test dependencies
 Dockerfile          Linux application and browser dependencies
-render.yaml         Render Docker web service Blueprint
+scripts/build_pages.py   Static GitHub Pages build
 README.md           Setup and usage
 LICENSE             MIT license
 ```
@@ -190,29 +190,14 @@ If you want to preview the dashboard without an API key or a .env file, omit --e
 
 The API accepts up to three approved bare hostnames, one active job at a time, and a 4 KiB JSON body. A job has a 90-second time budget and visits up to four candidate pages per domain. A provider or crawl failure can yield an individual failed record. Requests that cannot be processed receive an HTTP error. The service resolves each outbound destination, rejects nonpublic IPv4 addresses and requires an IPv4 DNS record, and pins connections to an approved address while retaining the hostname for TLS. Chromium receives website resources through the checked HTTP client. Live results are shared public-company research and kept in memory until restart. The submission JSON remains on disk and is never overwritten by the API.
 
-## Deploy on Render
+## GitHub Pages preview
 
-Create a [Render Blueprint](https://render.com/docs/infrastructure-as-code) from the GitHub repository and select its default branch. The included render.yaml defines a Docker Web Service, a free plan, and the /health health check. To configure it manually, choose **Web Service** with the **Docker** runtime and the repository root as the root directory. Render builds the Dockerfile and starts its CMD automatically. The Dockerfile installs Linux Chromium and its system dependencies and runs one Uvicorn worker on Render's PORT. No separate native build or start command is needed. [Render Docker deployments](https://render.com/docs/docker)
+The [public GitHub Pages dashboard](https://abilash77.github.io/AI-lead_enrichment-agent/) displays the verified submission results. GitHub Pages serves static files, so it does not run the crawler, Groq, or the FastAPI endpoints. Follow the local web dashboard instructions above to run live enrichment.
 
-For a local Linux-container build and launch:
+Build the static site into a fresh directory before publishing it to the gh-pages branch:
 
 ```powershell
-docker build -t lead-enrichment .
-docker run --rm -p 127.0.0.1:8000:10000 lead-enrichment
+& $python scripts/build_pages.py .pages-build
 ```
 
-Set the following in **Dashboard → Environment**, or supply them when prompted by the Blueprint. Production uses environment variables directly.
-
-| Variable | Configuration |
-| --- | --- |
-| LLM_PROVIDER | groq by default. Use openai for OpenAI. |
-| GROQ_API_KEY | Secret for Groq. Paste the key into Render's environment editor. |
-| OPENAI_API_KEY | Secret required only with LLM_PROVIDER=openai. |
-| ENRICHMENT_ACCESS_TOKEN | Separate long random secret for POST /api/enrich. Enter this access token in the UI or send it as a bearer token. Do not share the LLM provider key with dashboard users. |
-| REQUIRE_ENRICHMENT_TOKEN | true in Render. Keeps live access off until an access token is configured. |
-| ENRICHMENT_DOMAINS | Optional comma-separated allowlist. Defaults to postman.com,supabase.com,vapi.ai. |
-| LLM_MODEL | Optional provider model override. |
-| LLM_INPUT_USD_PER_MILLION, LLM_OUTPUT_USD_PER_MILLION | Optional pricing for the selected model to enable estimated costs. |
-| PLAYWRIGHT_BROWSERS_PATH | Already set in the image. Keep its image default. |
-
-After Render reports a successful deploy, open the public URL and check /health for llm_configured and enrichment_enabled. Check /api/results for the submission records. Run an authorized enrichment for one domain and check the record's status, sources, and provider usage. On failure, open the service's **Events** and **Logs** tabs for build and runtime details. Free instances can cold-start, and upstream sites or provider quotas can delay or limit live enrichment. [Render health checks](https://render.com/docs/health-checks)
+The build includes the dashboard, its CSS and JavaScript, and a copy of the audited output JSON. Publish these generated files from the root of the gh-pages branch in GitHub's Pages settings. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

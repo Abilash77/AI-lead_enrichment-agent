@@ -165,4 +165,20 @@ async function initialize() {
     $("result-source").textContent = "Results could not be loaded.";
   }
 }
-initialize();
+async function initializePages() {
+  $("job-panel").hidden = true;
+  $("pages-caption").hidden = false;
+  try {
+    const response = await fetch("./sample.json");
+    if (!response.ok) throw new Error("Snapshot unavailable");
+    renderResults({ source: "submission", results: await response.json() });
+  } catch {
+    $("result-source").textContent = "Saved results could not be loaded.";
+  }
+}
+
+if (document.documentElement.dataset.deployment === "pages") {
+  initializePages();
+} else {
+  initialize();
+}
